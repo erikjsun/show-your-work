@@ -24,15 +24,14 @@ Audience: US math teachers and administrators, middle/high school. Language: Eng
 
 ## Page structure
 
-1. Hero: real student solution (2019 task 32, student 3) stamped "bubble sheet 1/1" vs "Swedish guide 0/1/0"
-2. Try a task: task text quoted from the official English translation → bubble sheet (left) + squared paper with the official criteria as a self-marking checklist (right) → "Mark real students' work" cards (guess E/C/A points, reveal official mark + comment + what a bubble sheet would record) → scoreboard per task
-3. What's on each test (level-specific) + "plot twist" box on Sweden's 2026 digital plans
-4. Grading table (level-specific Illinois column)
-5. PISA/TIMSS bars
-6. Trade-offs
-7. Questions for the department (copy button)
-8. Research: 8 verified studies
-9. Sources
+1. Hero "Same answer. Different score." — level-aware desk exhibit: condensed task line, bubble sheet + the same student's squared paper, two stamps. MS: 2019 task 32 student 3 (bubble full marks vs 1 of 4). HS: 1c 2017 task 27c student 2 (bubble wrong vs 1 of 2).
+2. Try it: E/C/A explainer → task picker → task card (verbatim English) → A. bubble sheet + squared paper (optional textarea, "Show a full-marks solution") → B. mark real students: rubric (sticky on desktop, collapsible on mobile) + swipeable card carousel, "Reveal all" → C. verdict: split-screen bubble vs Swedish guide counts, rows fill in as cards are revealed, plus the visitor's agreement with the official marker
+3. Tale of the tape (level-specific head-to-head table, replaces the old formats section and grading table) + "plot twist" box
+4. Scores as one dot plot (PISA 2025, TIMSS 2023; PISA 2022 in the note)
+5. Trade-offs ("best case for each", level-neutral)
+6. Department: 6 questions, "Print the current task as a handout" (task, criteria, student work; official marks on page 2), copy button
+7. Research: 3 featured quotes + 5 more in a collapsible list
+8. Sources (collapsible) + fine print
 
 ## Where the task material comes from (all downloaded and read, Nov 2026)
 
@@ -65,9 +64,10 @@ PRIM-gruppen (Stockholm University) moved its files in 2025–26; old `polopoly_
 
 ## Design notes
 
-- Two answer sheets on one desk: US bubble form (red) and Swedish squared paper (blue). Official marks appear as blue stamps.
+- Two answer sheets on one desk: US bubble form (red, dashed top strip) and Swedish squared paper (blue grid). The motif carries through: bubble-shaped section numbers and list markers, a row of bubbles as section divider, stamps for official marks, split red/blue panels for the verdict and trade-offs.
 - Colours via `light-dark()` tokens; amber only for the oral part and the "plot twist" box.
-- Type: Literata (reading), Atkinson Hyperlegible (UI), Kalam (handwriting only).
+- Type: Literata (reading + display), Schibsted Grotesk (UI and numbers; Atkinson Hyperlegible was dropped because its slashed zeros made prose look like code), Kalam (handwriting only).
+- An outside review (Nov 2026) drove the redesign: lead with the verdict, explain E/C/A, keep the rubric next to the cards, cut repetition, mobile carousel. Keep the page lean; prefer collapsing over adding.
 - Tested at 1280px and 390px, light and dark, no horizontal overflow, no console errors. Reduced motion respected.
 
 ## Ideas for next steps
