@@ -16,22 +16,26 @@ Audience: US math teachers and administrators, middle/high school. Language: Eng
 
 ## Current state
 
-- `index.html`: single static file, no build step, fonts from Google Fonts. `og.png`: 1200×630 share image.
+- `index.html`: single static file, no build step, fonts from Google Fonts. `og.png`: share image. `img/`: cleaned scans of real NAEP student responses (public domain).
 - Live at https://show-your-work-pearl.vercel.app/ (Vercel, Erik's personal account, Framework Preset "Other"). Vercel deploys from the repo's default branch.
-- **Middle school / High school toggle** (sticky top bar; `?level=hs` in the URL, remembered in localStorage). It swaps the tasks, the test comparison and parts of the grading table.
-  - Middle school: Sweden year-9 national test 2019, Part D (tasks 26, 30b, 32) vs Illinois IAR grade 8.
-  - High school: Sweden Mathematics 1c national test, spring 2017, Part D (tasks 22, 23, 27c) vs the ACT (Illinois grade 11).
+- **The page's argument:** the debate isn't bubbles vs. writing. One problem can be scored three ways, and they pay for different things: a bubble sheet pays for the answer, the US written-response rubric (NAEP) pays for a complete process, Sweden's guide holds its A-points for an efficient, well-communicated method.
+- **Middle school / High school toggle** (sticky top bar; `?level=hs`, remembered in localStorage). Each level is built on a Sweden/US **twin pair**: the same math, asked on both national tests.
+  - Middle school: Sweden year 9, 2019, task 32 (bottles) ⇄ NAEP 2003 grade 8, question 2003-8M7 #19 (letters and postcards). Extra Swedish tasks: 26 (water park), 30b (Antarctica).
+  - High school: Sweden Math 1c, spring 2017, task 27c (doubling in 14 years) ⇄ NAEP 2009 grade 12, question 2009-12M7 #3 (doubling in 11 years). Extra Swedish tasks: 22 (prizes), 23 (opinion poll).
 
 ## Page structure
 
-1. Hero "Same answer. Different score." — level-aware desk exhibit: condensed task line, bubble sheet + the same student's squared paper, two stamps. MS: 2019 task 32 student 3 (bubble full marks vs 1 of 4). HS: 1c 2017 task 27c student 2 (bubble wrong vs 1 of 2).
-2. Try it: E/C/A explainer → task picker → task card (verbatim English) → A. bubble sheet + squared paper (optional textarea, "Show a full-marks solution") → B. mark real students: rubric (sticky on desktop, collapsible on mobile) + swipeable card carousel, "Reveal all" → C. verdict: split-screen bubble vs Swedish guide counts, rows fill in as cards are revealed, plus the visitor's agreement with the official marker
-3. Tale of the tape (level-specific head-to-head table, replaces the old formats section and grading table) + "plot twist" box
-4. Scores as one dot plot (PISA 2025, TIMSS 2023; PISA 2022 in the note)
-5. Trade-offs ("best case for each", level-neutral)
-6. Department: 6 questions, "Print the current task as a handout" (task, criteria, student work; official marks on page 2), copy button
-7. Research: 3 featured quotes + 5 more in a collapsible list
-8. Sources (collapsible) + fine print
+Sections are headed like parts of a test booklet ("Part 1 … Time … Aids").
+
+- Hero "Same answer. Different score." Level-aware exhibit: real student work, bubble sheet vs squared paper, two stamps.
+- Part 1, Two countries, one problem (dark "desk" band): the twin tasks side by side with real national results.
+- Part 2, Mark the work (desk band): task picker; for twins a switch between "Swedish students · Swedish guide" and "American students · NAEP rubric" (real scans). Bubble version + "On the real test" facts; rubric beside a swipeable card carousel; tally.
+- Part 3, What each system pays for: matrix of kinds of answer × bubble / NAEP / Sweden. **Every cell cites an official rubric line or an officially scored response.** Two findings + an aside. This is the heart of the page.
+- Part 4, From points to grades: interactive grade machine using the real limits (2019 year 9; 1c 2017), real 2019 grade distribution.
+- Part 5, The two tests side by side (IAR or ACT vs the Swedish test) + Sweden's 2026 near-switch to digital.
+- Part 6, Trade-offs by criterion (validity, reliability, cost, coverage, washback), each with citations; PISA/TIMSS dot plot; reference list.
+- Part 7, Use it with your department: 30-minute agenda, printable handout (current task; twin appendix), five questions, an E/C/A tier summary (ours, labelled as such).
+- Sources and method.
 
 ## Where the task material comes from (all downloaded and read, Nov 2026)
 
@@ -46,6 +50,16 @@ PRIM-gruppen (Stockholm University) moved its files in 2025–26; old `polopoly_
 **Sweden**
 - 2026 year-9 test (PRIM Report 2026:1): four written parts, no oral. A answers only, 40 min, no calculator; B full solutions, 80 min; C answers only, 40 min; D full solutions, 80 min. 82 points; E≥21, D≥34, C≥48, B≥58, A≥68. Sample: F 22%, E 26%, D 22%, C 12%, B 9%, A 8%. The planned digital version would have had "a larger share" of multiple-choice/short-answer tasks; the government cancelled digital tests in December 2025 and the test ran on paper.
 - Marking: students' own teachers using the official guide. **Skolinspektionen's 2019 re-marking (35% more generous / 21% stricter) covered Swedish, English and science, NOT math.** The page says so. Its 2012 report included math and says math has "firmer frames for right and wrong", with fewer deviations than essay subjects.
+
+- 2019 year-9 results report (PRIM, "Nationella provet i matematik i årskurs 9, 2019"): national sample n = 2,295. Solution proportions (average share of points): task 26 = 0.27, 30b = 0.24, 31 = 0.19, 32 = 0.18 (lowest in Part D). Grades: F 17.4%, E 33.6%, D 21.0%, C 13.5%, B 9.5%, A 5.1%. 57% had the same preliminary final grade as test grade, 37% a higher final grade. Students with 67 points got a C for lack of 5 A-points. Teacher survey: 86–94% found the marking guides a support; 98% said the test assessed what was taught; quote about wanting the test "1–2 weeks earlier" to co-mark. 2019 test: 90 points = 37 E + 34 C + 19 A; parts A 15, B 23, C 14, D 38 points; Part D = tasks 22–32, 100 min.
+- 2019 grade limits: E ≥21; D ≥37 with ≥10 at C-level or above; C ≥51 with ≥19 at C or above; B ≥64 with ≥5 A; A ≥75 with ≥10 A. 1c 2017: 87 points = 26 E + 37 C + 24 A; E ≥19; D ≥32 (≥12 C+); C ≥43 (≥22 C+); B ≥55 (≥7 A); A ≥66 (≥13 A).
+- No national item statistics exist for Math 1c spring 2017 (PRIM's report that term covers 1a and 1b only). The page says so.
+
+**NAEP (public domain; read from the NAEP Questions Tool, https://www.nationsreportcard.gov/nqt/, Nov 2026)**
+- 2003-8M7 #19 (M092001), grade 8, extended constructed response. Rubric levels Extended / Satisfactory / Partial / Minimal / Incorrect; "Correct response of 8 but shows no work or incomplete work" = Partial. National: Extended 11%, Satisfactory 4%, Partial 7%, Minimal 20%, Incorrect 41%, Omitted 13%, Off task 4%. Five sample responses with levels; the full-credit sample is guess-and-check, the algebra sample is Satisfactory.
+- 2009-12M7 #3 (M1899E1), grade 12, short constructed response (answers only; "Solution (not required in response)"; accepts 6%–7%). Correct 9%, Partial 1 (a only) 46%, Partial 2 (b only) 1%, Incorrect 34%, Omitted 8%, Off task 2%. Sample comments are quoted verbatim.
+- NAEP asks for this acknowledgment when items are published: "SOURCE: U.S. Department of Education, Institute of Education Sciences, National Center for Education Statistics, National Assessment of Educational Progress (NAEP), [year] Mathematics Assessment." It's in the Sources section.
+- The tool's API can't be scripted from a cloud session (blocked); browse it with Playwright like a visitor instead.
 
 **Illinois / US**
 - IAR grade 8 (Tech Report 2024–25): 31 items, 52 points. Type I 25 items = 30 pts; Type II 3 items = 10 pts; Type III 3 items = 12 pts. Blueprint: reasoning 19%, modeling 23%. Three 60-min sections, section 1 non-calculator. Human + automated scoring of constructed responses. ISBE: "The correct answer, with no work shown or explanation provided, will not receive the top score point."
@@ -64,15 +78,17 @@ PRIM-gruppen (Stockholm University) moved its files in 2025–26; old `polopoly_
 
 ## Design notes
 
-- Two answer sheets on one desk: US bubble form (red, dashed top strip) and Swedish squared paper (blue grid). The motif carries through: bubble-shaped section numbers and list markers, a row of bubbles as section divider, stamps for official marks, split red/blue panels for the verdict and trade-offs.
-- Colours via `light-dark()` tokens; amber only for the oral part and the "plot twist" box.
-- Type: Literata (reading + display), Schibsted Grotesk (UI and numbers; Atkinson Hyperlegible was dropped because its slashed zeros made prose look like code), Kalam (handwriting only).
-- An outside review (Nov 2026) drove the redesign: lead with the verdict, explain E/C/A, keep the rubric next to the cards, cut repetition, mobile carousel. Keep the page lean; prefer collapsing over adding.
-- Tested at 1280px and 390px, light and dark, no horizontal overflow, no console errors. Reduced motion respected.
+- Idea: a marker's desk. Three inks: red = bubble sheet, violet = US written-response rubric (NAEP), blue = Sweden's guide. Amber only for A-level chips, the oral part and handwritten margin notes.
+- Parts 1–2 sit on a dark "desk" band with paper cards on it (`.desk` re-points the colour tokens; `.pp` restores them inside a paper). Other sections are a warm paper ground.
+- Type: Literata (reading + display), Schibsted Grotesk (UI and numbers), Kalam (handwriting only). Swedish student work is retyped in Kalam, as the Swedish guide itself prints it retyped; fractions are stacked with `{{a//b}}` in the data. American student work is shown as the real scans.
+- Voice: plain, specific, no cute headings, no bold-lead bullet lists. Say what's official, what's translated and what's ours. Two rounds of feedback from Erik (Nov 2026): first "too generic, feels like AI slop", then this rebuild. Don't add sections; deepen or cut.
+- Tested at 1280px and 390px, light and dark: no horizontal overflow, no console errors, all images load. Reduced motion respected.
 
 ## Ideas for next steps
 
 - More tasks per level (e.g. 2019 task 28 mean/median/mode puzzle; 1c 2017 task 21, judging three proofs of the exterior angle theorem — needs the figures)
 - A Part B (answer-only) example to show Sweden's short-answer side too
-- A released NAEP item (public domain) as a US constructed-response example
+- A released IAR Type II/III rubric (structure only) next to the NAEP one, since IAR is what Illinois students sit
+- Marking time and cost in Sweden: no trustworthy source found yet
+- A byline or short "why this exists" note from Erik, if he wants one
 - Custom domain on Vercel
