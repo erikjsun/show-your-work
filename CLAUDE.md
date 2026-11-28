@@ -1,81 +1,78 @@
 # Show Your Work — project brief
 
-Read this first. It's the handoff from the chat where the page was researched and built.
+Read this first. It's the handoff for the page: what it's for, what's verified, and what to keep true.
 
 ## Intent
 
-Erik's American host father (from his 2011–2012 high school exchange year) is a math teacher and former dean in the Illinois school system. He was debating colleagues about math assessment: much US testing is multiple choice and rewards recognising answers, while Swedish math tests are problem-based and require students to show their work, with very little multiple choice at higher levels. He asked for background research and, above all, **real examples from Swedish tests** (nationella proven).
+Erik's American host father (from his 2011–2012 high school exchange year) is a math teacher and former dean in the Illinois school system. He was debating colleagues about math assessment: much US testing is multiple choice and rewards recognising answers, while Swedish math tests are problem-based and require students to show their work. He asked for background research and, above all, **real examples from Swedish tests** (nationella proven).
 
 The goal is a shareable website that:
-- lets a US teacher **try the same task in both formats** (pick an answer vs. write a full solution) and see what each format can and can't reveal
+- lets a US teacher **try the same real task in both formats** and **mark real students' work** against the official Swedish marking guide
 - is **backed by sources** throughout, so it holds up when passed around a math department
-- is **fair to both sides**: not a hit piece on multiple choice. Sweden's format has real weaknesses (marking reliability, falling PISA results) and the page says so
-- helps him **facilitate further discussion** (discussion questions for the department)
+- is **fair to both sides**: not a hit piece on multiple choice
+- helps him **facilitate discussion** (questions for the department, reading list)
 
-Audience: US math teachers and administrators, middle/high school level. Language: English.
+Audience: US math teachers and administrators, middle/high school. Language: English.
 
 ## Current state
 
-- `index.html`: a complete single-file static page, no build step. Fonts come from Google Fonts.
-- Deployment plan: GitHub repo `erikjsun/show-your-work` → Vercel import on Erik's **personal** Vercel account, Framework Preset "Other", no build command.
-- An earlier version was also published as a private Claude artifact.
+- `index.html`: single static file, no build step, fonts from Google Fonts. `og.png`: 1200×630 share image.
+- Live at https://show-your-work-pearl.vercel.app/ (Vercel, Erik's personal account, Framework Preset "Other"). Vercel deploys from the repo's default branch.
+- **Middle school / High school toggle** (sticky top bar; `?level=hs` in the URL, remembered in localStorage). It swaps the tasks, the test comparison and parts of the grading table.
+  - Middle school: Sweden year-9 national test 2019, Part D (tasks 26, 30b, 32) vs Illinois IAR grade 8.
+  - High school: Sweden Mathematics 1c national test, spring 2017, Part D (tasks 22, 23, 27c) vs the ACT (Illinois grade 11).
 
 ## Page structure
 
-1. Hero: title, one-line framing, section nav
-2. **Try a task**: three tabs, each a real task from Sweden's 2019 year-9 national test, Delprov D, shown as an Illinois-style bubble sheet (left) and Swedish squared paper with a solution box (right)
-3. What's actually on each test: composition bars for ACT, SAT, IAR, plus the four parts of the Swedish test
-4. How the two systems grade: comparison table
-5. International scores: PISA 2025, PISA 2022, TIMSS 2023 as HTML bars, with averages as tick lines
-6. Honest trade-offs: the case for each format
-7. Questions for the department
-8. Sources
+1. Hero: real student solution (2019 task 32, student 3) stamped "bubble sheet 1/1" vs "Swedish guide 0/1/0"
+2. Try a task: task text quoted from the official English translation → bubble sheet (left) + squared paper with the official criteria as a self-marking checklist (right) → "Mark real students' work" cards (guess E/C/A points, reveal official mark + comment + what a bubble sheet would record) → scoreboard per task
+3. What's on each test (level-specific) + "plot twist" box on Sweden's 2026 digital plans
+4. Grading table (level-specific Illinois column)
+5. PISA/TIMSS bars
+6. Trade-offs
+7. Questions for the department (copy button)
+8. Research: 8 verified studies
+9. Sources
 
-## Facts used (verified during research, Nov 2026)
+## Where the task material comes from (all downloaded and read, Nov 2026)
 
-**Sweden, year 9 national test in math (PRIM-gruppen, Stockholm University, for Skolverket)**
-- Four parts: A oral (groups of 3–4, about 30 min); B short answer, no calculator or formula sheet, only answers scored; C one longer investigative problem-solving task, calculator allowed; D full written solutions, 100 min, calculator allowed.
-- Every task carries E/C/A points, e.g. (1/1/1). Scoring is positive (points for what's shown, partial credit). Five abilities: problem solving, concepts, procedures, reasoning, communication.
-- 2025: 89 points max. Thresholds E≥22, D≥36, C≥50, B≥62, A≥74. Sample grade distribution F 16%, E 30%, D 21%, C 13%, B 11%, A 9%. The 2025 report mentions no multiple-choice tasks. It calls 2025 "the last fully analog national test", but the government then postponed digital tests (Feb 2026), so tests stay on paper for now.
-- Most parts are secret for about 6 years, then the full test plus marking guides are released (2013–2019 available, plus older ones).
-- Marked by the students' own teachers. Skolinspektionen's re-marking of 2019 tests: original markers more generous in 35% of cases and stricter in 21% (on the parts chosen as highest risk of disagreement). Earlier rounds found much smaller deviations on short-answer parts.
+PRIM-gruppen (Stockholm University) moved its files in 2025–26; old `polopoly_fs` links are dead. Current pages:
+- Year 9: https://www.su.se/enheter/prim-gruppen/nationella-prov/arskurs-9 — 2019 English ZIP, 2019 Part D (Swedish), **2019 Bedömningsanvisningar 2** (criteria pp. 10–11; scored student solutions pp. 31–39; 2019: 90 points, E≥21 … A≥75).
+- Math 1 (upper secondary): https://www.su.se/enheter/prim-gruppen/nationella-prov/niva-1-kurs-1 — "Ma 1c VT 2017 (Hela materialet inklusive engelsk version).zip" has the English test and Bedömningsanvisningar 2 (criteria pp. 13–14; student solutions pp. 28–31). 1c 2017: parts A oral (~25–30 min/group), B 60 min no digital tools, C 60 min one large task, D 120 min; 87 points, E≥19, A≥66.
+- Task wording on the page is **verbatim from the official English translations**. Criteria, comments and student work are **our translations** of the Swedish guides; handwriting retyped, decimal commas → points, mistakes kept (one student's "23.9" is marked [sic]).
+- **Multiple-choice options**: options marked "real student answer" are answers students actually gave in the guide (e.g. all four wrong options on 30b). Others are ours and labelled "Distractor we wrote". Keep this labelling.
 
-**The three tasks (2019 Delprov D, paraphrased; numbers are from the test)**
-- Task 26 water park (1/1/1): 2 adults + 3 teens pay 1,025 kr; teens get 30% off; adult ticket = 250 kr.
-- Task 32 bottles (0/2/2): large 15 kr, small 9 kr, 93 bottles for 1,065 kr → 38 large.
-- Task 31 probability (0/0/2): P(win twice) = 0.04 → P(win, then lose) = 0.16.
-- **Not official:** the multiple-choice versions and their distractors were written for the page. The point-by-point E/C/A notes are a simplified guide in the test's style, *not* the official marking guide (Bedömningsanvisningar 2, 2019, which wasn't opened during research). The page says this explicitly; keep it that way.
+## Facts used (verified Nov 2026)
+
+**Sweden**
+- 2026 year-9 test (PRIM Report 2026:1): four written parts, no oral. A answers only, 40 min, no calculator; B full solutions, 80 min; C answers only, 40 min; D full solutions, 80 min. 82 points; E≥21, D≥34, C≥48, B≥58, A≥68. Sample: F 22%, E 26%, D 22%, C 12%, B 9%, A 8%. The planned digital version would have had "a larger share" of multiple-choice/short-answer tasks; the government cancelled digital tests in December 2025 and the test ran on paper.
+- Marking: students' own teachers using the official guide. **Skolinspektionen's 2019 re-marking (35% more generous / 21% stricter) covered Swedish, English and science, NOT math.** The page says so. Its 2012 report included math and says math has "firmer frames for right and wrong", with fewer deviations than essay subjects.
 
 **Illinois / US**
-- IAR (Illinois Assessment of Readiness), grades 3–8: grades 4–8 math = 31 items / 52 points. Type I (concepts/skills, 1–2 pts) = 30 pts (≈58%); Type II reasoning (3–4 pts) = 10 pts; Type III modeling (3–6 pts) = 12 pts. Type I mixes MC, multi-select, fill-in, tech-enhanced. Constructed responses are human-scored. ISBE: a correct answer without work "will not receive the top score point". Online in TestNav, three 60-min sections. Scale 650–850; cut scores reset from 2025–26.
-- High school: Illinois switched from SAT to **ACT** for grade 11 starting spring 2025. Enhanced ACT math: 45 questions, 50 min, all multiple choice, 4 options (down from 5).
-- SAT (Illinois' grade 11 test 2017–2024): digital SAT math 44 questions, ≈75% MC, ≈25% student-produced (typed) response.
+- IAR grade 8 (Tech Report 2024–25): 31 items, 52 points. Type I 25 items = 30 pts; Type II 3 items = 10 pts; Type III 3 items = 12 pts. Blueprint: reasoning 19%, modeling 23%. Three 60-min sections, section 1 non-calculator. Human + automated scoring of constructed responses. ISBE: "The correct answer, with no work shown or explanation provided, will not receive the top score point."
+- ACT: Illinois' grade 11 state test from 2024–25 (ISBE HS Assessment page). Enhanced ACT math: 45 questions, 50 min, 4 options (down from 5); ACT says the enhanced version reached state/district testing in spring 2026.
+- SAT (Illinois 2017–2024): ≈25% student-produced responses.
 
-**International scores**
-- PISA 2025 (released 8 Sept 2026) math: Sweden 464 (−18 vs 2022, record low), US 463, OECD average 463. About 34% of Swedish 15-year-olds below Level 2, US about 35%. Sampling flags: Sweden's exclusions 7.4% exceeded tolerance but data judged fit; US missed exclusions, response-rate and school-participation targets.
-- PISA 2022 math: Sweden 482, US 465, OECD 472.
-- TIMSS 2023 grade 8 math: Sweden 517, US 488, EU/OECD participants' average 506.
-- Rodriguez (2003) meta-analysis, 67 studies: MC and open-ended items with the same stem correlate near 1.0 (disattenuated); still above .90 when the items aren't stem-equivalent but tap the same content.
+**International**: PISA 2025 math Sweden 464, US 463, OECD 463; PISA 2022 Sweden 482, US 465, OECD 472; TIMSS 2023 grade 8 Sweden 517, US 488, EU/OECD 506. About 34% (SE) / 35% (US) below Level 2.
 
-All source links are in the page's Sources section.
+**Literature** (each checked via DOI/Crossref/ERIC): Rodriguez 2003 (**56 correlations from 29 studies**, not "67 studies"); Bridgeman 1992; Katz, Bennett & Berger 2000; Hancock 1994; Lind Pantzare 2015 (open access); Boesen, Lithner & Palm 2010; Au 2007; Roediger & Marsh 2005.
 
 ## Principles to keep
 
-- Every number needs a source; be explicit about what's official and what's illustrative.
+- Every number needs a source; be explicit about what's official, translated, or written by us.
 - Balance: show the strongest case for both formats. No causal claims linking test format to PISA/TIMSS results.
-- Don't reproduce copyrighted ACT/SAT/IAR items; link to official practice items instead. Swedish tasks stay paraphrased, with links to the original PDFs.
+- Don't reproduce copyrighted ACT/SAT/IAR items; link to official practice items.
 
 ## Design notes
 
-- Idea: two answer sheets on one desk, the US bubble form (red ink) and Swedish squared exam paper (blue grid).
-- Colours: white ground, graphite ink #1d2125, bubble red #c8423a, grid blue #2a64c4; dark-mode variants via `light-dark()`. Chart palette validated for colour-blind separation (Sweden blue vs US red; averages are tick lines, not a third colour).
-- Type: Literata (headings/body), Atkinson Hyperlegible (UI/labels), Kalam (handwritten solutions only).
-- Tested at 1280px and 390px, light and dark, with no horizontal overflow.
+- Two answer sheets on one desk: US bubble form (red) and Swedish squared paper (blue). Official marks appear as blue stamps.
+- Colours via `light-dark()` tokens; amber only for the oral part and the "plot twist" box.
+- Type: Literata (reading), Atkinson Hyperlegible (UI), Kalam (handwriting only).
+- Tested at 1280px and 390px, light and dark, no horizontal overflow, no console errors. Reduced motion respected.
 
 ## Ideas for next steps
 
-- Add more released tasks (e.g. 2018 Delprov C: prove a relationship for arithmetic sequences, an A-level reasoning example) and a task from Delprov B to show the short-answer part
-- Pull the official 2019 marking guide and replace the illustrative scoring with the real one, including scored student solutions
-- Embed or link a released IAR Type II/III item for a fairer US example of written reasoning
-- Open Graph image and meta description, so links look good when shared
+- More tasks per level (e.g. 2019 task 28 mean/median/mode puzzle; 1c 2017 task 21, judging three proofs of the exterior angle theorem — needs the figures)
+- A Part B (answer-only) example to show Sweden's short-answer side too
+- A released NAEP item (public domain) as a US constructed-response example
 - Custom domain on Vercel

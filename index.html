@@ -4,335 +4,844 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Show Your Work</title>
+<meta name="description" content="Real Swedish national-test math tasks, real student solutions and the official marking guide: try each one as a bubble sheet and as a written solution, then mark students' work yourself. For Illinois math teachers.">
+<link rel="canonical" href="https://show-your-work-pearl.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://show-your-work-pearl.vercel.app/">
+<meta property="og:title" content="Show Your Work: pick an answer, or show your work?">
+<meta property="og:description" content="Same answer, different score. Try real Swedish national-test tasks both ways and mark real students' work with the official guide.">
+<meta property="og:image" content="https://show-your-work-pearl.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f9fd'/%3E%3Cellipse cx='22' cy='32' rx='12' ry='9' fill='none' stroke='%23c8423a' stroke-width='5'/%3E%3Cpath d='M38 40l6-16 4 2-6 16z' fill='%232a64c4'/%3E%3Cpath d='M36 46q6-2 12 0' stroke='%232a64c4' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a fair, teacher-to-teacher briefing; calm, exact, a little warm.
-   IDEA: two answer sheets on one desk: the US bubble form and Swedish squared exam paper.
-   PICTURE: one real year-9 national-test task you can answer both ways, live.
-   COLOUR and TYPE: white desk, graphite ink, bubble-form red for selected response, squared-paper blue for written work. Literata + Atkinson Hyperlegible; Kalam only for handwriting.
-   LAYOUT: modest title, the two sheets side by side (stacked on phones), then anatomy, data, trade-offs, sources. */
+   IDEA: two answer sheets on one desk: the US bubble form (red) and Swedish squared exam paper (blue).
+   PICTURE: real tasks, real students' handwriting, and the official marker's stamp.
+   TYPE: Literata (reading), Atkinson Hyperlegible (UI), Kalam (handwriting only). */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1d2125,#e8eaee);--muted:light-dark(#56606c,#a6aeb9);
---rule:light-dark(#e2e5ea,#2b3038);--paper:light-dark(#f7f9fd,#1a1f27);--grid:light-dark(#cfdcf3,#2a3a57);
---blue:light-dark(#2a64c4,#6f9cf0);--red:light-dark(#c8423a,#ee6e63);--redtint:light-dark(#f7dcd9,#4a2623);
---form:light-dark(#fff8f7,#1e1716);--onfill:light-dark(#ffffff,#14171c);--good:light-dark(#1f7a4d,#5cc68f)}
+--rule:light-dark(#e2e5ea,#2b3038);--paper:light-dark(#f7f9fd,#1a1f27);--grid:light-dark(#d6e2f6,#26354f);
+--blue:light-dark(#2a64c4,#7aa5f2);--bluetint:light-dark(#e3ecfb,#1d2b44);
+--red:light-dark(#c8423a,#ee6e63);--redtint:light-dark(#f7dcd9,#4a2623);
+--form:light-dark(#fff8f7,#1e1716);--onfill:light-dark(#ffffff,#14171c);
+--good:light-dark(#1f7a4d,#5cc68f);--goodtint:light-dark(#dcf1e5,#173527);
+--amber:light-dark(#9a6400,#e6b450);--ambertint:light-dark(#fbefd6,#3a2d12);
+--shadow:0 1px 0 var(--rule),0 14px 34px -22px rgba(0,0,0,.5);
+--ui:"Atkinson Hyperlegible",system-ui,sans-serif;--hand:"Kalam",cursive}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Literata",Georgia,serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.ui,button,.tag,label,th,.small,nav{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
-h1,h2,h3{font-family:"Literata",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:22ch}
-h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;max-width:28ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.ui,button,label,th,.small,nav,.kicker,.chip{font-family:var(--ui)}
+h1,h2,h3{font-family:"Literata",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(36px,6vw,64px);font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;max-width:24ch;letter-spacing:-.01em}
 h3{font-size:20px;font-weight:600}
-p{max-width:68ch;margin:0 0 1em}
-.lede{font-size:19px;color:var(--muted);max-width:62ch}
+p{max-width:66ch;margin:0 0 1em}
+a{color:var(--blue);text-underline-offset:3px}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:56ch}
 .small{font-size:14px;color:var(--muted)}
-a{color:var(--blue)}
-nav.scroll{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;margin-top:18px}
-nav a{text-decoration:none;border-bottom:1px solid var(--rule)}
-html{scroll-padding-top:72px}
-@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .alt{background:var(--paper);border-block:1px solid var(--rule)}
-/* problem picker */
-.picker{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
-.picker button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
-.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.task{font-size:19px;max-width:70ch;margin:0 0 6px}
-.src{font-size:14px;color:var(--muted);margin-bottom:18px}
-.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}}
-.sheet{border-radius:6px;padding:20px;box-shadow:0 1px 0 var(--rule),0 10px 28px -18px rgba(0,0,0,.45);border:1px solid var(--rule)}
-.sheet h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
-.sheet h3 span{font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
-.form{background:var(--form);border-color:var(--redtint)}
-.form .strip{height:10px;margin:-20px -20px 16px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 22px);opacity:.55}
-.bubbles{display:grid;gap:10px;margin:14px 0}
-.opt{display:flex;align-items:center;gap:14px;min-height:48px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;color:var(--ink);font-size:17px;cursor:pointer}
-.opt:hover{border-color:var(--redtint)}
-.dot{flex:none;width:30px;height:22px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--red);transition:background .2s}
-.opt.on .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.squared{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-color:var(--grid)}
-textarea{width:100%;min-height:176px;resize:vertical;border:1px dashed var(--blue);border-radius:6px;background:transparent;color:var(--ink);font:400 20px/22px "Kalam",cursive;padding:0 8px;margin:10px 0}
-.hand{font:400 20px/22px "Kalam",cursive;white-space:pre-wrap;margin:8px 0 12px;padding:0 8px;color:var(--ink)}
-.go{min-height:44px;padding:8px 18px;border-radius:6px;border:0;background:var(--blue);color:var(--onfill);font-size:15px;font-weight:700;cursor:pointer}
-.form .go{background:var(--red)}
-.feedback{margin-top:14px;font-size:16px}
-.feedback[hidden]{display:none}
-.verdict{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700}
-.pts{display:grid;gap:8px;margin:10px 0;padding:0;list-style:none;font-size:16px}
-.pts li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px}
-.pts b{font-family:"Atkinson Hyperlegible",sans-serif;color:var(--blue)}
-.zero{border-left:4px solid var(--red);padding:6px 12px;background:var(--bg);font-size:16px}
-.note{font-size:14px;color:var(--muted);margin-top:16px;max-width:none}
-/* anatomy */
-.tests{display:grid;gap:26px;margin-top:20px}
-.test{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--rule);padding-top:18px}
-@media(max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
-.test h3{margin:0}.test .small{margin:4px 0 0}
-.bar{display:flex;height:34px;gap:2px;border-radius:4px;overflow:hidden;margin:4px 0 8px}
-.seg{display:flex;align-items:center;padding:0 10px;color:var(--onfill);font:700 14px "Atkinson Hyperlegible",sans-serif;white-space:nowrap;overflow:hidden}
-.s-mc{background:var(--red)}.s-typed{background:var(--red);opacity:.65}.s-work{background:var(--blue)}
-.key{display:flex;gap:6px 18px;flex-wrap:wrap;font:14px "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-top:14px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:4px 0 8px}
-@media(max-width:600px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.part{background:var(--blue);color:var(--onfill);padding:8px 10px;font:14px/1.35 "Atkinson Hyperlegible",sans-serif}
-.part b{display:block;font-size:15px}
-.part.short{background:var(--red);opacity:.85}
-/* table */
-table{border-collapse:collapse;width:100%;font-size:16px;margin-top:18px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
-th{font-size:14px;color:var(--muted);font-weight:700}
-td:first-child{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700}
-/* scores */
-.scores{display:grid;gap:28px;margin-top:22px}
-.grp h3{margin-bottom:2px}.grp .small{margin-bottom:26px}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px;margin:8px 0}
-.row span{font:15px "Atkinson Hyperlegible",sans-serif}
-.track{position:relative;height:28px}
-.fill{height:100%;border-radius:0 4px 4px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:var(--onfill);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:default}
-.fill{position:relative;z-index:1}
-.fill.se{background:var(--blue)}.fill.us{background:var(--red)}
-.avg{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
-.avg em{position:absolute;top:-20px;left:4px;font:normal 12px "Atkinson Hyperlegible",sans-serif;color:var(--muted);white-space:nowrap}
-.avg em.l{left:auto;right:4px}
-.axis{font:13px "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-left:calc(7.5em + 12px)}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:14px "Atkinson Hyperlegible",sans-serif;padding:6px 10px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:5;max-width:260px}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:16px}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-.cols ul{padding-left:1.1em;margin:0}.cols li{margin-bottom:.6em}
-.case h3{padding-bottom:6px;border-bottom:3px solid var(--blue)}
-.case.mc h3{border-color:var(--red)}
-ol.q li{margin-bottom:.7em;max-width:68ch}
-.sources li{margin-bottom:.5em;font-size:15px;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font:700 13px "Atkinson Hyperlegible",sans-serif}.stack td:empty{display:none}.row{grid-template-columns:5.5em minmax(0,1fr)}.axis{margin-left:calc(5.5em + 12px)}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
+button{font:inherit;font-family:var(--ui)}
+button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hand{font-family:var(--hand)}
 
-<header class="band">
-<div class="wrap">
-<h1>Pick an answer, or show your work?</h1>
-<p class="lede">How Illinois and Sweden test math around ages 14–16, using real tasks from Sweden's released 2019 year-9 national test. Answer one both ways and see what each format can, and can't, tell a teacher.</p>
-<nav class="scroll ui" aria-label="Sections"><a href="#try">Try a task</a><a href="#formats">What's on each test</a><a href="#compare">Side by side</a><a href="#scores">International scores</a><a href="#tradeoffs">Trade-offs</a><a href="#discuss">For discussion</a><a href="#sources">Sources</a></nav>
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:10px 22px;padding:10px max(5vw,16px);max-width:none;flex-wrap:wrap}
+.brand{font:700 17px "Literata",serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{flex:none}
+.links{display:flex;gap:4px 18px;font-size:14px}
+.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--ink)}
+@media(max-width:1060px){.links{display:none}}
+.level{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--paper);position:relative}
+.level button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;padding:8px 14px;min-height:38px;border-radius:999px;cursor:pointer;transition:color .25s}
+.level button[aria-pressed=true]{color:var(--onfill)}
+.level .thumb{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s}
+.levelnote{font:14px var(--ui);color:var(--muted);margin:0}
+.levelnote b{color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--blue)}
+.hero h1 .pick{color:var(--red)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font:700 15px var(--ui);text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:var(--bg);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.exhibit{margin:0;position:relative}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;border:1px solid var(--grid);border-radius:8px;box-shadow:var(--shadow)}
+.exhibit .paper{padding:20px 22px 64px;transform:rotate(-1.2deg)}
+.exhibit .tag{font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.writing{font:400 clamp(20px,2.2vw,24px)/52px var(--hand);color:var(--ink)}
+.writing span{display:block;white-space:nowrap;overflow:hidden}
+.anim .writing span{clip-path:inset(0 100% 0 0);animation:write .9s steps(28,end) forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.sheetwrap{position:relative}
+.stamps{position:absolute;right:-6px;bottom:-34px;display:grid;gap:10px;justify-items:end}
+.stamp{font:700 14px/1.25 var(--ui);padding:8px 12px;border:3px solid currentColor;border-radius:8px;background:color-mix(in srgb,var(--bg) 88%,transparent);text-transform:uppercase;letter-spacing:.04em;box-shadow:0 8px 20px -14px rgba(0,0,0,.6)}
+.stamp small{display:block;font-weight:400;text-transform:none;letter-spacing:0;font-size:13px}
+.stamp.r{color:var(--red);transform:rotate(3deg)}
+.stamp.b{color:var(--blue);transform:rotate(-2deg)}
+.anim .stamp{opacity:0;animation:thump .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes thump{from{opacity:0;scale:1.6}to{opacity:1;scale:1}}
+.exhibit figcaption{font:14px/1.5 var(--ui);color:var(--muted);margin-top:56px;max-width:52ch}
+.exhibit .paper{padding-bottom:84px}
+
+/* ---------- section intro ---------- */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 30px;align-items:end;margin-bottom:8px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- task picker ---------- */
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 22px}
+.picker button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.picker button .n{font-size:12px;color:var(--muted)}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picker button[aria-pressed=true] .n{color:inherit;opacity:.7}
+
+.task{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:14px var(--ui);color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bluetint);color:var(--blue);white-space:nowrap}
+.chip.red{background:var(--redtint);color:var(--red)}
+.chip.grey{background:var(--rule);color:var(--ink)}
+.chip.good{background:var(--goodtint);color:var(--good)}
+.chip.amber{background:var(--ambertint);color:var(--amber)}
+blockquote.stem{margin:10px 0 0;padding:4px 0 4px 18px;border-left:4px solid var(--blue);font-size:clamp(18px,2vw,20px);max-width:70ch}
+blockquote.stem p{max-width:none;margin:0 0 .5em}
+blockquote.stem .formula{font:700 17px var(--ui);background:var(--bg);display:inline-block;padding:6px 12px;border-radius:6px;border:1px solid var(--rule)}
+blockquote.stem .dim{color:var(--muted);font-size:16px}
+blockquote.stem .ask{font-weight:600}
+.pts{font:700 13px var(--ui);color:var(--blue);white-space:nowrap}
+.cite{font:13px var(--ui);color:var(--muted);margin:8px 0 0}
+
+/* ---------- desk ---------- */
+.steps{font:700 13px var(--ui);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+.steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;letter-spacing:0}
+.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
+.sheet{border-radius:8px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--rule);position:relative}
+.sheet h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.sheet h3 span{font:400 14px var(--ui);color:var(--muted)}
+.form{background:var(--form);border-color:var(--redtint)}
+.form .strip{height:10px;margin:-20px -20px 16px;border-radius:8px 8px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 22px);opacity:.5}
+.bubbles{display:grid;gap:6px;margin:12px 0}
+.opt{display:flex;align-items:center;gap:14px;min-height:48px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;color:var(--ink);font:17px var(--ui);cursor:pointer}
+.opt:hover{border-color:var(--redtint)}
+.dot{flex:none;width:32px;height:24px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font:700 13px var(--ui);color:var(--red);transition:background .2s,color .2s,border-color .2s}
+.opt.on .dot{background:var(--ink);border-color:var(--ink);color:var(--bg);animation:fill .3s ease}
+@keyframes fill{from{scale:.6}to{scale:1}}
+.opt .orig{margin-left:auto}
+.feedback{margin-top:12px;font-size:16px}
+.feedback[hidden]{display:none}
+.verdict{font:700 17px var(--ui);margin-bottom:6px}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--red)}
+.note{font-size:14px;color:var(--muted);max-width:none}
+.callout{border-left:4px solid var(--red);padding:8px 12px;background:var(--bg);border-radius:0 6px 6px 0;font-size:15px;margin:10px 0 0}
+.callout.blue{border-color:var(--blue)}
+textarea{width:100%;min-height:182px;resize:vertical;border:1px dashed var(--blue);border-radius:6px;background:transparent;color:var(--ink);font:400 20px/26px var(--hand);padding:0 8px;margin:8px 0 12px}
+.go{min-height:46px;padding:8px 18px;border-radius:8px;border:0;background:var(--blue);color:var(--onfill);font-size:15px;font-weight:700;cursor:pointer}
+.go.ghost{background:none;color:var(--blue);border:1px solid var(--blue)}
+.crit{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.crit li label{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:15px/1.45 var(--ui);cursor:pointer}
+.crit input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
+.lv{display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:5px;font:700 13px var(--ui);background:var(--bluetint);color:var(--blue)}
+.lv.E{background:var(--goodtint);color:var(--good)}.lv.A{background:var(--ambertint);color:var(--amber)}
+.tally{font:700 16px var(--ui);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.model{margin-top:14px}
+.model .paper{padding:6px 14px;box-shadow:none}
+.lines{font:400 19px/26px var(--hand);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:0;list-style:none}
+.lines sup{font-size:.7em;line-height:0}
+
+/* ---------- student cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:6px}
+.card{display:flex;flex-direction:column;border-radius:10px;background:var(--bg);border:1px solid var(--rule);box-shadow:var(--shadow);overflow:hidden}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);font:700 14px var(--ui)}
+.card .paper{border:0;border-radius:0;box-shadow:none;padding:6px 14px;flex:1;position:relative;min-height:130px}
+.card .marking{padding:12px 14px;border-top:1px solid var(--rule);display:grid;gap:10px}
+.levels{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.levels .grp{display:flex;align-items:center;gap:4px}
+.levels .grp>span{font:700 13px var(--ui);color:var(--muted);margin-right:2px}
+.pt{width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;color:transparent;position:relative}
+.pt::after{content:"";position:absolute;inset:-7px}
+.pt[aria-pressed=true]{background:var(--blue)}
+.pt:disabled{cursor:default;opacity:.85}
+.markrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.markrow .go{min-height:40px;padding:6px 14px;font-size:14px}
+.result{display:grid;gap:8px;font:15px/1.45 var(--ui)}
+.result[hidden]{display:none}
+.official{color:var(--blue);font:700 15px/1 var(--ui);border:2px solid currentColor;border-radius:6px;padding:4px 8px;transform:rotate(-3deg);white-space:nowrap;animation:thump .45s cubic-bezier(.2,1.6,.4,1)}
+.official small{font:700 11px var(--ui);letter-spacing:.05em;text-transform:uppercase;margin-right:5px}
+.match{font-weight:700}.match.ok{color:var(--good)}.match.no{color:var(--amber)}
+.bubbleline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.minibub{display:inline-grid;place-items:center;width:28px;height:20px;border-radius:50%;border:2px solid var(--red);font:700 11px var(--ui);color:var(--red)}
+.minibub.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.board{margin-top:26px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:18px 20px}
+.board[hidden]{display:none}
+.board h3{margin-bottom:4px}
+.brow{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,1.4fr);gap:8px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font:15px var(--ui)}
+.brow.head{border-top:0;font-size:13px;color:var(--muted);font-weight:700}
+.pbar{display:flex;gap:3px}
+.pbar i{flex:1;height:14px;border-radius:3px;background:var(--rule)}
+.pbar i.on{background:var(--blue)}
+.bsum{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:14px;font:15px var(--ui)}
+.bsum b{font-size:28px;display:block;font-family:"Literata",serif}
+.bsum .r b{color:var(--red)}.bsum .b b{color:var(--blue)}
+.score-pill{position:sticky;bottom:14px;z-index:15;display:flex;justify-content:center;pointer-events:none;margin-top:24px}
+.score-pill span{pointer-events:auto;background:var(--ink);color:var(--bg);font:700 14px var(--ui);padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.score-pill[hidden]{display:none}
+
+/* ---------- formats ---------- */
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:820px){.versus{grid-template-columns:minmax(0,1fr)}}
+.booklet{border:1px solid var(--rule);border-radius:12px;padding:22px;background:var(--bg);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.booklet.us{border-top:6px solid var(--red)}.booklet.se{border-top:6px solid var(--blue)}
+.booklet h3{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.stack{display:flex;height:40px;gap:2px;border-radius:6px;overflow:hidden}
+.seg{display:flex;align-items:center;padding:0 10px;color:var(--onfill);font:700 13px var(--ui);white-space:nowrap;overflow:hidden;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pre .seg{transform:scaleX(0)}
+.s-mc{background:var(--red)}.s-short{background:var(--red);opacity:.72}.s-work{background:var(--blue)}.s-oral{background:var(--amber)}.s-mix{background:repeating-linear-gradient(135deg,var(--blue) 0 8px,color-mix(in srgb,var(--red) 75%,var(--blue)) 8px 16px)}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:15px/1.4 var(--ui)}
+.parts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.parts .sw{width:12px;height:12px;border-radius:3px;margin-top:4px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font:14px var(--ui);color:var(--muted);margin-top:18px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.twist{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;border:1px dashed var(--amber);border-radius:12px;padding:20px 22px;background:var(--ambertint)}
+.twist .big{font:700 40px/1 "Literata",serif;color:var(--amber)}
+.twist p{margin:0 0 .6em}
+@media(max-width:600px){.twist{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- table ---------- */
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td:first-child{font-family:var(--ui);font-weight:700;width:11em}
+@media(max-width:640px){
+ table{font-size:15px}.rt thead{display:none}.rt tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+ .rt td{display:block;border:0;padding:3px 0;width:auto}
+ .rt td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--muted);font:700 12px var(--ui);text-transform:uppercase;letter-spacing:.05em}
+}
+
+/* ---------- scores ---------- */
+.scores{display:grid;gap:30px;margin-top:24px;max-width:900px}
+.grp h3{margin-bottom:2px}.grp .small{margin-bottom:24px}
+.srow{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;gap:12px;margin:8px 0}
+.srow span{font:15px var(--ui)}
+.track{position:relative;height:30px}
+.fill{position:relative;z-index:1;height:100%;border-radius:0 5px 5px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:var(--onfill);font:700 14px var(--ui);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.pre .fill{transform:scaleX(0)}
+.fill.se{background:var(--blue)}.fill.us{background:var(--red)}
+.avg{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);z-index:2}
+.avg em{position:absolute;top:-20px;left:4px;font:normal 12px var(--ui);color:var(--muted);white-space:nowrap}
+.avg em.l{left:auto;right:4px}
+.axis{font:13px var(--ui);color:var(--muted);margin-left:calc(8em + 12px)}
+@media(max-width:600px){.srow{grid-template-columns:5.8em minmax(0,1fr)}.axis{margin-left:calc(5.8em + 12px)}}
+
+/* ---------- trade-offs ---------- */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:18px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.case h3{padding-bottom:8px;border-bottom:3px solid var(--blue)}
+.case.mc h3{border-color:var(--red)}
+.case ul{padding-left:1.1em;margin:0}.case li{margin-bottom:.75em}
+
+/* ---------- discussion ---------- */
+ol.q{counter-reset:q;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px;max-width:820px}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+ol.q li::before{content:counter(q);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);font:700 17px var(--ui)}
+
+/* ---------- literature ---------- */
+.lit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.paperref{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.paperref .theme{font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.paperref h3{font-size:17px;margin:0;line-height:1.3}
+.paperref p{font-size:15px;margin:0}
+.paperref .ref{font:13px/1.45 var(--ui);color:var(--muted);margin-top:auto;overflow-wrap:anywhere}
+
+.sources h3{margin-top:26px}
+.sources ul{padding-left:1.1em}
+.sources li{margin-bottom:.45em;font-size:15px;overflow-wrap:anywhere}
+footer .fine{font:14px/1.6 var(--ui);color:var(--muted);max-width:80ch}
+
+body[data-level=ms] .only-hs,body[data-level=hs] .only-ms{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim .writing span{clip-path:none}.anim .stamp{opacity:1}}
+@media print{.bar,.ctas,.score-pill{display:none}.band{padding:24px 0}}
+</style>
+</head>
+<body data-level="ms">
+
+<div class="bar ui">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Show Your Work, back to top"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="32" rx="12" ry="9" fill="none" stroke="var(--red)" stroke-width="5"/><path d="M38 40l6-16 4 2-6 16z" fill="var(--blue)"/><path d="M36 46q6-2 12 0" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Show Your Work</a>
+  <nav class="links" aria-label="Sections"><a href="#try">Try a task</a><a href="#formats">The tests</a><a href="#grading">Grading</a><a href="#scores">Scores</a><a href="#tradeoffs">Trade-offs</a><a href="#discuss">Discuss</a><a href="#literature">Research</a><a href="#sources">Sources</a></nav>
+  <div class="level" role="group" aria-label="School level"><span class="thumb" aria-hidden="true"></span><button type="button" data-level="ms" aria-pressed="true">Middle school</button><button type="button" data-level="hs" aria-pressed="false">High school</button></div>
+ </div>
 </div>
+
+<header class="band hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kicker">Illinois ⇄ Sweden · math assessment, side by side</p>
+   <h1><span class="pick">Pick an answer,</span> or <em>show your work?</em></h1>
+   <p class="lede">Most of what Illinois students see on high-stakes math tests is selected response. Sweden's national tests mostly ask for full written solutions, marked point by point. Here you can try real Swedish tasks both ways, then mark real students' work against the official guide.</p>
+   <div class="ctas"><a class="btn primary" href="#try">Try a real task ↓</a><a class="btn" href="#mark">Mark student work</a></div>
+  </div>
+  <figure class="exhibit" id="exhibit">
+   <div class="sheetwrap">
+   <div class="paper">
+    <div class="tag"><span>Real student solution</span><span>Year 9 · 2019 · task 32</span></div>
+    <div class="writing" aria-label="Large bottle 15 kronor. Small bottle 9 kronor. 38 times 15 plus 55 times 9 equals 1065. Answer: 38 large bottles.">
+     <span style="animation-delay:.3s">Large bottle 15 kr</span>
+     <span style="animation-delay:1.1s">small bottle 9 kr</span>
+     <span style="animation-delay:1.9s">38 · 15 + 55 · 9 = 1065</span>
+     <span style="animation-delay:2.7s">Answer: 38 large bottles</span>
+    </div>
+   </div>
+   <div class="stamps">
+    <div class="stamp r" style="animation-delay:3.7s">Bubble sheet: 1 / 1<small>right answer, full marks</small></div>
+    <div class="stamp b" style="animation-delay:4.3s">Swedish guide: 0/1/0<small>1 of 4 points</small></div>
+   </div>
+   </div>
+   <figcaption>A real year-9 student checked one answer and stopped. The official Swedish marking guide gives that 1 of 4 points: it "verifies correct values" but shows no method. On a bubble sheet the same work earns full marks. <a href="#sources">Source</a></figcaption>
+  </figure>
+ </div>
 </header>
 
 <section class="band alt" id="try">
-<div class="wrap">
-<h2>One task, two answer sheets</h2>
-<div class="picker ui" role="group" aria-label="Choose a task" id="picker"></div>
-<p class="task" id="taskText"></p>
-<p class="src" id="taskSrc"></p>
-<div class="desk">
-  <div class="sheet form">
+ <div class="wrap">
+  <div class="intro">
+   <div>
+    <p class="kicker">1 · Try it yourself</p>
+    <h2>One real task, two answer sheets</h2>
+   </div>
+   <p class="levelnote only-ms">Showing: <b>Sweden's year-9 test</b>, the exit exam of lower secondary school (ages 15–16)</p>
+   <p class="levelnote only-hs">Showing: <b>Sweden's Math 1c test</b>, the first upper-secondary course (age 16)</p>
+  </div>
+  <p class="only-ms">These are word-for-word tasks from Sweden's 2019 national test for year 9, in the official English translation. Year 9 is the last year of compulsory school, so it's the closest Swedish match to an Illinois grade-8 test, though Swedish students are a year or two older.</p>
+  <p class="only-hs">These are word-for-word tasks from Sweden's spring 2017 national test for Mathematics 1c, in the official English translation. Math 1c is the first upper-secondary course for students on the science and technology tracks, usually taken at 16.</p>
+  <div class="picker" role="group" aria-label="Choose a task" id="picker"></div>
+  <article class="task" id="task" aria-live="polite"></article>
+
+  <div class="steps"><b>1</b> Answer it both ways</div>
+  <div class="desk">
+   <div class="sheet form">
     <div class="strip" aria-hidden="true"></div>
-    <h3>Illinois-style <span>Choose one answer</span></h3>
+    <h3>Bubble sheet <span>Choose one answer</span></h3>
     <div class="bubbles" id="bubbles"></div>
     <div class="feedback" id="mcFeedback" hidden aria-live="polite"></div>
-  </div>
-  <div class="sheet squared">
-    <h3>Sweden-style <span>Full solution required</span></h3>
-    <label for="work" class="small">Write your solution. A correct answer with no work earns 0 points on this part of the test.</label>
-    <textarea id="work" placeholder="Let the adult price be x…"></textarea>
-    <button class="go" id="reveal" type="button">Show the scoring guide</button>
+   </div>
+   <div class="sheet paper">
+    <h3>Squared paper <span>Full solution required</span></h3>
+    <label for="work" class="small">Write your solution. On this part of the Swedish test, "No points are given for correct answers alone."</label>
+    <textarea id="work" spellcheck="false" placeholder="Show your working here…"></textarea>
+    <button class="go" id="reveal" type="button">Mark it with the official guide</button>
     <div class="feedback" id="svFeedback" hidden aria-live="polite"></div>
+   </div>
   </div>
-</div>
-<p class="note">The tasks and their point values (E/C/A) are from the 2019 Delprov D, paraphrased. The multiple-choice versions, including the wrong options, were written for this page so both formats test the same math. The point-by-point notes are a simplified guide in the national test's style, not the official marking guide (linked under Sources).</p>
-</div>
+
+  <div class="steps" id="mark"><b>2</b> Now mark real students' work</div>
+  <p>Each card is a real student's solution, printed in the official marking guide with the score Swedish teachers are told to give. Fill in the points you'd award, then compare with the official mark. <span class="small">Handwriting retyped and translated from Swedish; decimal commas shown as points; mistakes kept as written.</span></p>
+  <div class="cards" id="cards"></div>
+  <div class="board" id="board" hidden></div>
+  <div class="score-pill" id="pill" hidden><span id="pillText"></span></div>
+ </div>
 </section>
 
 <section class="band" id="formats">
-<div class="wrap">
-<h2>What's actually on each test</h2>
-<p>Illinois isn't all multiple choice. Its grade 3–8 test gives about 42% of points to reasoning and modeling tasks, and ISBE says a correct answer without work won't earn the top score on those. The high school picture is different: since spring 2025 Illinois juniors take the ACT, and its math section is entirely multiple choice.</p>
-<div class="tests">
-  <div class="test">
-    <div><h3>ACT Math</h3><p class="small">Illinois grade 11 state test since spring 2025. 45 questions, 50 minutes.</p></div>
-    <div><div class="bar" role="img" aria-label="100% four-option multiple choice"><div class="seg s-mc" style="flex:100">100% multiple choice, 4 options</div></div><p class="small">Answer choices cut from five to four in the enhanced ACT.</p></div>
+ <div class="wrap">
+  <p class="kicker">2 · The tests</p>
+  <h2>What's actually on each test</h2>
+  <p class="only-ms">Illinois' grade-8 test isn't all bubbles: about 42% of its points come from reasoning and modeling tasks, scored by trained people. Sweden's year-9 test leans much further toward written work.</p>
+  <p class="only-hs">The gap is widest in high school. Illinois juniors take the ACT as their state test, and its math section is entirely multiple choice. Sweden's Math 1c test spends most of its time on written solutions.</p>
+
+  <div class="versus only-ms">
+   <article class="booklet us">
+    <p class="kicker" style="margin:0">Illinois · grade 8 · age 13–14</p>
+    <h3>Illinois Assessment of Readiness (IAR), math</h3>
+    <div class="facts"><span class="chip grey">31 items</span><span class="chip grey">52 points</span><span class="chip grey">3 × 60 min, online</span><span class="chip grey">1 section without calculator</span></div>
+    <div class="stack" role="img" aria-label="Points: 30 from short items, 10 from reasoning tasks, 12 from modeling tasks"><div class="seg s-short" style="flex:30">Type I · 30 pts</div><div class="seg s-work" style="flex:10">II · 10</div><div class="seg s-work" style="flex:12;opacity:.8">III · 12</div></div>
+    <ul class="parts">
+     <li><i class="sw s-short"></i><span><b>Type I</b>, 25 items worth 1–2 points: multiple choice, multi-select, fill-in and drag-and-drop.</span></li>
+     <li><i class="sw s-work"></i><span><b>Type II reasoning</b> (3 items, 3–4 pts) and <b>Type III modeling</b> (3 items, 3–6 pts). Constructed responses are scored by people.</span></li>
+    </ul>
+    <p class="small" style="margin:0">ISBE's guidance to students: "The correct answer, with no work shown or explanation provided, will not receive the top score point."</p>
+   </article>
+   <article class="booklet se">
+    <p class="kicker" style="margin:0">Sweden · year 9 · age 15–16</p>
+    <h3>National test in mathematics, year 9 (2026)</h3>
+    <div class="facts"><span class="chip">82 points</span><span class="chip">4 written parts · 240 min</span><span class="chip">On paper</span></div>
+    <div class="stack" role="img" aria-label="Testing time: 80 minutes answer-only parts, 160 minutes full-solution parts"><div class="seg s-short" style="flex:40">A · 40</div><div class="seg s-work" style="flex:80">B · 80 min</div><div class="seg s-short" style="flex:40">C · 40</div><div class="seg s-work" style="flex:80">D · 80 min</div></div>
+    <ul class="parts">
+     <li><i class="sw s-short"></i><span><b>A and C</b>: answers only. A has no calculator or formula sheet.</span></li>
+     <li><i class="sw s-work"></i><span><b>B and D</b>: "fullständiga lösningar", full solutions, with calculator.</span></li>
+    </ul>
+    <p class="small" style="margin:0">Bar shows testing time. The 2019 test our tasks come from also had an oral group part, a short-answer part, one long investigation and a 100-minute full-solution part (D).</p>
+   </article>
   </div>
-  <div class="test">
-    <div><h3>SAT Math</h3><p class="small">Illinois grade 11 state test 2017–2024. 44 questions in the digital version.</p></div>
-    <div><div class="bar" role="img" aria-label="About 75% multiple choice, 25% typed numeric answer"><div class="seg s-mc" style="flex:75">≈75% multiple choice</div><div class="seg s-typed" style="flex:25">≈25% typed</div></div><p class="small">"Typed" means the student enters a number; no working is scored.</p></div>
+
+  <div class="versus only-hs">
+   <article class="booklet us">
+    <p class="kicker" style="margin:0">Illinois · grade 11 · age 16–17</p>
+    <h3>The ACT, math section</h3>
+    <div class="facts"><span class="chip red">45 questions</span><span class="chip red">50 minutes</span><span class="chip red">4 options each</span></div>
+    <div class="stack" role="img" aria-label="100% multiple choice"><div class="seg s-mc" style="flex:1">100% multiple choice</div></div>
+    <ul class="parts">
+     <li><i class="sw s-mc"></i><span>Illinois' state test for juniors since spring 2025, replacing the SAT (2017–2024).</span></li>
+     <li><i class="sw s-mc"></i><span>The "enhanced" ACT cut math answer choices from five to four. ACT rolled it out for state testing from spring 2026.</span></li>
+    </ul>
+    <p class="small" style="margin:0">The digital SAT that Illinois used before had about 25% typed numeric answers, still with no working scored.</p>
+   </article>
+   <article class="booklet se">
+    <p class="kicker" style="margin:0">Sweden · upper secondary · age 16</p>
+    <h3>National test, Mathematics 1c (spring 2017)</h3>
+    <div class="facts"><span class="chip">87 points</span><span class="chip">4 parts</span><span class="chip">E from 19 pts, A from 66</span></div>
+    <div class="stack" role="img" aria-label="Testing time: about 30 minutes oral, 60 minutes mixed, 60 minutes one large task, 120 minutes full solutions"><div class="seg s-oral" style="flex:30">A</div><div class="seg s-mix" style="flex:60">B · 60</div><div class="seg s-work" style="flex:60">C · 60</div><div class="seg s-work" style="flex:120">D · 120 min</div></div>
+    <ul class="parts">
+     <li><i class="sw s-oral"></i><span><b>A</b>: oral, in small groups, about 25–30 minutes.</span></li>
+     <li><i class="sw s-mix"></i><span><b>B</b>: no calculator. Some tasks need only an answer, others a solution.</span></li>
+     <li><i class="sw s-work"></i><span><b>C</b>: one large task. <b>D</b>: "For most of the tasks… it is not enough to only give an answer."</span></li>
+    </ul>
+   </article>
   </div>
-  <div class="test">
-    <div><h3>IAR Math, grades 4–8</h3><p class="small">Illinois Assessment of Readiness. 31 items, 52 points, three 60-minute sections.</p></div>
-    <div><div class="bar" role="img" aria-label="58% of points from short items, 42% from reasoning and modeling tasks"><div class="seg s-mc" style="flex:30">58% short items</div><div class="seg s-work" style="flex:22">42% reasoning + modeling</div></div><p class="small">Short items (Type I, 1–2 pts) mix multiple choice, multi-select, fill-in and drag-and-drop. Reasoning (Type II, 3–4 pts) and modeling (Type III, 3–6 pts) tasks can need written explanations; constructed responses are scored by people.</p></div>
-  </div>
-  <div class="test">
-    <div><h3>Sweden, year 9 national test</h3><p class="small">Mandatory, age 15–16. Four parts, still on paper. 89 points in 2025.</p></div>
-    <div><div class="parts">
-      <div class="part"><b>A · oral</b>Groups of 3–4 discuss and explain, about 30 min</div>
-      <div class="part short"><b>B · short answer</b>Answers only, no calculator or formula sheet</div>
-      <div class="part"><b>C · investigation</b>One longer problem-solving task, calculator allowed</div>
-      <div class="part"><b>D · full solutions</b>100 min, nearly every task must show its working</div>
-    </div><p class="small">No multiple-choice tasks are described in the 2025 results report. Selection does appear, but rarely, and the 2019 test, for example, asked students to choose the matching diagram and justify why.</p></div>
-  </div>
-</div>
-<div class="key"><span><i style="background:var(--red)"></i>Selected or typed answer, only the answer scored</span><span><i style="background:var(--blue)"></i>Reasoning, explanation or working scored</span></div>
-</div>
+  <div class="key"><span><i style="background:var(--red)"></i>Only the answer is scored</span><span><i style="background:var(--blue)"></i>Working or reasoning is scored</span><span><i style="background:var(--amber)"></i>Oral</span></div>
+
+  <aside class="twist">
+   <div class="big" aria-hidden="true">↺</div>
+   <div>
+    <h3>Plot twist: Sweden nearly moved toward bubbles</h3>
+    <p>The 2026 year-9 test was meant to go digital, and according to the team that writes it, "a larger share of tasks than before" would have been multiple-choice or short-answer, with no oral part. In December 2025 the government cancelled the digital tests, so 2026 was reworked for paper. The oral part was still dropped.</p>
+    <p class="small" style="margin:0">Results (2026): 82 points max; E from 21, A from 68. In the national sample 22% got F, 26% E, 22% D, 12% C, 9% B and 8% A. Source: PRIM-gruppen, Report 2026:1.</p>
+   </div>
+  </aside>
+ </div>
 </section>
 
-<section class="band alt" id="compare">
-<div class="wrap">
-<h2>How the two systems grade</h2>
-<table class="stack">
-<thead><tr><th>Feature</th><th>Sweden, year 9</th><th>Illinois (IAR grades 3–8, ACT grade 11)</th></tr></thead>
-<tbody>
-<tr><td>Points per task</td><td>Each task carries E, C and A points, e.g. (1/1/1). Points at C and A level count toward the higher grades.</td><td>Points roll up to a scale score (650–850); Type II and III tasks are worth 3–6 points each.</td></tr>
-<tr><td>Partial credit</td><td>Yes, built in. Scoring is positive: students earn points for what they show.</td><td>On IAR constructed responses, yes. None on ACT multiple choice.</td></tr>
-<tr><td>What's assessed</td><td>Five abilities: problem solving, concepts, procedures, reasoning, communication.</td><td>IAR: concepts and procedures, reasoning, modeling.</td></tr>
-<tr><td>Who scores it</td><td>The students' own teachers, using the official marking guide, ideally co-marking with colleagues.</td><td>Machine scoring, plus trained human scorers for constructed responses.</td></tr>
-<tr><td>Spoken math</td><td>Yes, a graded oral group part.</td><td>No.</td></tr>
-<tr><td>Grade bands</td><td>F, E, D, C, B, A. In 2025: E needed 22/89, A needed 74/89.</td><td>IAR performance levels; ISBE reset the cut scores from 2025–26.</td></tr>
-<tr><td>Released items</td><td>Most parts are secret for about 6 years, then the whole test and marking guide are published.</td><td>Practice items and sample questions published; operational forms stay secure.</td></tr>
-</tbody></table>
-</div>
+<section class="band alt" id="grading">
+ <div class="wrap">
+  <p class="kicker">3 · Grading</p>
+  <h2>How the two systems score a test</h2>
+  <table class="rt">
+   <thead><tr><th>Feature</th><th>Sweden</th><th><span class="only-ms">Illinois · IAR grade 8</span><span class="only-hs">Illinois · ACT</span></th></tr></thead>
+   <tbody>
+    <tr><td>Points per task</td><td data-l="Sweden">Each task shows its E, C and A points, e.g. (1/1/1). Grade thresholds count both total points and points at higher levels.</td><td data-l="Illinois"><span class="only-ms">1–2 points for short items, 3–6 for reasoning and modeling tasks; reported as a scale score.</span><span class="only-hs">One point per correct answer, converted to a 1–36 scale.</span></td></tr>
+    <tr><td>Partial credit</td><td data-l="Sweden">Built in. A started solution can earn points, as the student cards above show.</td><td data-l="Illinois"><span class="only-ms">Yes, on the six Type II and III tasks.</span><span class="only-hs">None. A bubble is right or wrong.</span></td></tr>
+    <tr><td>Who marks it</td><td data-l="Sweden">The student's own teachers, using the official marking guide. Schools are encouraged to co-mark.</td><td data-l="Illinois"><span class="only-ms">Machine scoring, plus trained scorers (with an automated engine) for constructed responses.</span><span class="only-hs">Machine scoring.</span></td></tr>
+    <tr><td>What it rewards</td><td data-l="Sweden">Points tied to abilities: problem solving, concepts, procedures, reasoning and communication.</td><td data-l="Illinois"><span class="only-ms">Major content, supporting content, reasoning (19%) and modeling (23%).</span><span class="only-hs">Getting the right answer within about 67 seconds per question.</span></td></tr>
+    <tr><td>Calculator</td><td data-l="Sweden">One part without, the rest with.</td><td data-l="Illinois"><span class="only-ms">Section 1 without, sections 2–3 with.</span><span class="only-hs">Allowed.</span></td></tr>
+    <tr><td>Released tests</td><td data-l="Sweden">Kept secret while Skolverket reuses them (the 2019 booklet says "t.o.m. 2025-06-30"), then published in full with marking guides and student solutions.</td><td data-l="Illinois"><span class="only-ms">Practice items and blueprints are public; operational forms stay secure.</span><span class="only-hs">Practice tests are public.</span></td></tr>
+   </tbody>
+  </table>
+ </div>
 </section>
 
 <section class="band" id="scores">
-<div class="wrap">
-<h2>The scores don't settle the argument</h2>
-<p>On PISA 2025, Sweden and the US landed on the OECD average in math. On TIMSS 2023 (grade 8), Sweden was clearly ahead. Same countries, same years, opposite stories, which is a good reason not to credit or blame test formats for either result.</p>
-<div class="scores" id="scoreChart"></div>
-<div class="key"><span><i style="background:var(--blue)"></i>Sweden</span><span><i style="background:var(--red)"></i>United States</span><span><i style="background:var(--ink);width:3px"></i>Average (OECD for PISA; EU/OECD participants for TIMSS)</span></div>
-<p class="note">Bars start at 400 so the gaps are visible. PISA tests 15-year-olds; TIMSS tests grade 8. PISA 2025 flagged sampling problems for both countries: Sweden's exclusions (7.4%) exceeded the tolerance, and the US missed targets on exclusions, response rates and school participation. The OECD judged Sweden's data fit for reporting.</p>
-</div>
+ <div class="wrap">
+  <p class="kicker">4 · Results</p>
+  <h2>The scores don't settle the argument</h2>
+  <p>On PISA 2025 Sweden and the US landed right on the OECD average in math. On TIMSS 2023 (grade 8), Sweden was clearly ahead. Same countries, opposite stories, which is a good reason not to credit or blame test format for either result.</p>
+  <p class="only-hs small">No international study tests Illinois juniors and Swedish upper-secondary students on one scale. PISA's 15-year-olds are the closest match.</p>
+  <div class="scores pre" id="scoreChart"></div>
+  <div class="key"><span><i style="background:var(--blue)"></i>Sweden</span><span><i style="background:var(--red)"></i>United States</span><span><i style="background:var(--ink);width:3px"></i>Average (OECD for PISA; EU/OECD participants for TIMSS)</span></div>
+  <p class="note" style="margin-top:16px;max-width:80ch">Bars start at 400 so the gaps are visible. PISA 2025 flagged sampling problems for both countries: Sweden's exclusions (7.4%) exceeded the tolerance, and the US missed targets on exclusions and response rates. About 34% of Swedish and 35% of US 15-year-olds scored below the PISA baseline (Level 2) in math.</p>
+ </div>
 </section>
 
 <section class="band alt" id="tradeoffs">
-<div class="wrap">
-<h2>The honest trade-offs</h2>
-<div class="cols">
-  <div class="case"><h3>The case for showing work</h3><ul>
-    <li>A teacher sees how a student thinks, not just whether they landed on the key. Partial credit rewards a correct method with a slip.</li>
-    <li>Back-solving and elimination don't work. On the water park task, plugging in 250 checks the answer with no algebra at all.</li>
-    <li>Points can be tied to specific abilities like reasoning and communication, which is how Sweden builds its E/C/A levels.</li>
-    <li>What gets tested shapes what gets taught. A test that rewards written reasoning pushes classrooms toward it.</li>
-  </ul></div>
-  <div class="case mc"><h3>The case for selected response</h3><ul>
-    <li>It's reliable. Sweden's Schools Inspectorate re-marked national tests and found that in 2019, original markers were more generous in 35% of cases and stricter in 21% (on the parts most at risk of disagreement). Differences were much smaller on short-answer parts.</li>
-    <li>Well-written multiple-choice items can measure much of the same ability. A 2003 meta-analysis of 67 studies found near-perfect correlations when MC and open items share the same stem.</li>
-    <li>It's cheap, fast and covers more topics per hour of testing.</li>
-    <li>Sweden has its own problems: PISA math fell to a record low of 464 in 2025, and about a third of 15-year-olds are below the baseline level.</li>
-  </ul></div>
-</div>
-</div>
+ <div class="wrap">
+  <p class="kicker">5 · Trade-offs</p>
+  <h2>The honest case for each format</h2>
+  <div class="cols">
+   <div class="case"><h3>The case for showing work</h3><ul>
+    <li><b>You see the thinking.</b> On the water park task, one student guessed and checked 250 kr; another reasoned that the family pays for "4.1 full-price tickets". Same bubble, but the guide gives 1/1/0 and 1/1/1.</li>
+    <li><b>Partial credit is information.</b> The student who wrote a correct equation and slipped (204.58 kr) earned 2 of 3 points. A bubble sheet records a zero.</li>
+    <li><b>Checking an option isn't a method.</b> Plugging 38 into the bottle problem earned 1 of 4 points. On a bubble sheet it earns full marks.</li>
+    <li><b>Tests shape teaching.</b> A synthesis of 49 qualitative studies found that high-stakes tests mostly narrow what's taught, but some lead to broader content and more student-centered teaching. The tests' own structure is what makes the difference (Au, 2007).</li>
+    <li><b>Teacher marking can be reliable.</b> When five Swedish teachers scored the same 99 national math tests independently, agreement was "acceptable and in many cases fairly high" (Lind Pantzare, 2015).</li>
+   </ul></div>
+   <div class="case mc"><h3>The case for selected response</h3><ul>
+    <li><b>The formats often measure the same thing.</b> A meta-analysis of 56 correlations from 29 studies found that when multiple-choice and open items share a stem, their correlation "approaches unity" (Rodriguez, 2003).</li>
+    <li><b>Good items can catch misconceptions.</b> On the opinion-poll task, option A is built from a real student's mistake. A student who makes it picks A and is marked wrong.</li>
+    <li><b>Consistency and cost.</b> Machines don't disagree. Sweden's Schools Inspectorate has repeatedly found teachers marking their own students more generously than external re-markers, though math disagrees less than essay subjects because it has "firmer frames for right and wrong".</li>
+    <li><b>Coverage.</b> At about 67 seconds per question, the ACT samples far more topics per hour than six long Swedish problems can.</li>
+    <li><b>Sweden isn't a success story to copy wholesale.</b> Its PISA math score fell to a record low of 464 in 2025, and about a third of its 15-year-olds are below the baseline level.</li>
+   </ul></div>
+  </div>
+ </div>
 </section>
 
 <section class="band" id="discuss">
-<div class="wrap">
-<h2>Questions for the department</h2>
-<ol class="q">
-<li>When a student picks the right bubble, what do we actually know about their understanding? What would we know from their working?</li>
-<li>If our state test rewards speed and elimination, how much of our classroom time drifts toward test-taking strategy?</li>
-<li>Could our own unit tests use a Swedish-style split: a short no-calculator section, then fewer, longer problems scored for method and reasoning?</li>
-<li>Sweden's open format costs teacher time and consistency. What would we need (shared rubrics, co-marking, moderation) to make it fair here?</li>
-<li>The IAR already includes reasoning and modeling tasks. Are our students practicing written explanations as much as those points would suggest?</li>
-</ol>
-</div>
+ <div class="wrap">
+  <p class="kicker">6 · For the department</p>
+  <h2>Questions to bring to the meeting</h2>
+  <ol class="q" id="questions">
+   <li>Mark the student cards together before you compare with the official scores. Where did your department disagree, and why?</li>
+   <li>When a student fills in the right bubble, what do we actually know about their understanding? What would their working tell us?</li>
+   <li>How much class time drifts toward test-taking strategy, like plugging in options and eliminating answers, because our state test rewards it?</li>
+   <li>Could our own unit tests use a Swedish-style split: a short no-calculator answer section, then fewer, longer problems scored for method and reasoning?</li>
+   <li>The IAR already gives 42% of its points to reasoning and modeling. Do our students practice written explanations in proportion to that?</li>
+   <li>Swedish teachers mark their own students' national tests. What would we need (shared rubrics, co-marking, moderation) for that to be fair here?</li>
+  </ol>
+  <div class="ctas"><button class="btn" type="button" id="copyQ">Copy questions</button><span class="small" id="copied" role="status"></span></div>
+ </div>
 </section>
 
-<footer class="band alt" id="sources">
-<div class="wrap">
-<h2>Sources</h2>
-<ul class="sources">
-<li>PRIM-gruppen, Stockholm University: <a href="https://www.su.se/enheter/prim-gruppen/nationella-prov/arskurs-9">year 9 national tests, released tests in Swedish and English (1998–2019)</a></li>
-<li><a href="https://www.su.se/polopoly_fs/1.831864.1751359236!/menu/standard/file/%C3%85k%209%202019%20Ma%20Delprov%20D.pdf">2019 year 9 math test, Delprov D (PDF)</a>, source of the three tasks above</li>
-<li><a href="https://su.se/polopoly_fs/1.747355.1719817290!/menu/standard/file/%C3%84p%209%202018%20Ma%20L%C3%A4rarinformation%202.pdf">2018 teacher information: test parts, E/C/A scoring, five abilities (PDF)</a></li>
-<li><a href="https://www.su.se/download/18.4c16cae119a7ba4c29d44c83/1764577581007/Rapport_MaNP9%202025.pdf">PRIM-gruppen results report, year 9 math 2025 (PDF)</a></li>
-<li><a href="https://www.regeringen.se/regeringsuppdrag/2026/02/andring-av-uppdraget-till-statens-skolverk-att-digitalisera-de-nationella-proven-m.m">Swedish government, Feb 2026: national tests stay on paper for now</a></li>
-<li><a href="https://www.skolinspektionen.se/globalassets/02-beslut-rapporter-stat/granskningsrapporter/regeringsrapporter/redovisning-av-regeringsuppdrag/2021/slutrapport_omg.11_slutgiltig.pdf">Skolinspektionen: re-marking of national tests 2019 (PDF)</a></li>
-<li><a href="https://www.isbe.net/Documents/IAR-Tech-Report-2024-2025.pdf">ISBE / Pearson: IAR Technical Report 2024–2025 (item types, points)</a></li>
-<li><a href="https://www.isbe.net/Documents/ISBE-Math-Test-Scoring-Expectations.pdf">ISBE: math scoring expectations</a> · <a href="https://il.mypearsonsupport.com/practice-items/">IAR practice items</a></li>
-<li><a href="https://www.isbe.net/Documents/ACT-FAQ.pdf">ISBE: ACT FAQ (switch from SAT, spring 2025)</a> · <a href="https://www.act.org/content/act/en/products-and-services/the-act/test-changes/enhancements.html">ACT: enhanced test changes</a></li>
-<li><a href="https://satsuite.collegeboard.org/digital/whats-on-the-test/math/student-produced">College Board: SAT student-produced responses (≈75/25 split)</a></li>
-<li><a href="https://via.tt.se/pressmeddelande/4531809/pisa-2025-fortsatt-nedgang-for-15-aringar-i-sverige-och-andra-lander">Skolverket: Sweden's PISA 2025 results</a> · <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/sweden_a502fd30-en.html">OECD country note, Sweden</a> · <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/united-states_0c8cbc7c-en.html">OECD country note, US</a></li>
-<li><a href="https://thirdspacelearning.com/us/blog/pisa-results/">US PISA 2025 math 463, OECD average 463 (via NCES)</a></li>
-<li><a href="https://timss2023.org/wp-content/uploads/2024/11/1-2-1_ach-g8m-dist.pdf">TIMSS 2023 grade 8 results (US 488)</a> · <a href="https://www.svt.se/nyheter/inrikes/svenska-elevers-kunskaper-i-matte-presenteras">SVT/Skolverket: Sweden 517, EU/OECD average 506</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5965532">Summary of Rodriguez (2003) meta-analysis on MC vs open-ended items</a></li>
-</ul>
-<p class="small">Compiled November 2026. PISA 2022 figures (Sweden 482, US 465, OECD 472) come from the OECD's 2022 release, and Sweden's 2025 drop of 18 points matches Skolverket's report.</p>
-</div>
-</footer>
+<section class="band alt" id="literature">
+ <div class="wrap">
+  <p class="kicker">7 · Research</p>
+  <h2>What the research says</h2>
+  <p>A short reading list for going deeper, with a balance of findings. Each summary is drawn from the published abstract.</p>
+  <div class="lit">
+   <article class="paperref"><span class="theme">Do the formats measure the same thing?</span><h3>Construct equivalence of multiple-choice and constructed-response items</h3><p>A synthesis of 56 correlations from 29 studies. With the same stem in both formats, the correlation "approaches unity". It's lower when the items differ, especially for essays.</p><span class="chip grey" style="align-self:start">Nuanced</span><p class="ref">Rodriguez, M. C. (2003). <i>Journal of Educational Measurement, 40</i>(2), 163–184. <a href="https://doi.org/10.1111/j.1745-3984.2003.tb01102.x">doi:10.1111/j.1745-3984.2003.tb01102.x</a></p></article>
+   <article class="paperref"><span class="theme">Do the formats measure the same thing?</span><h3>A comparison of quantitative questions in open-ended and multiple-choice formats</h3><p>GRE math items in both formats: individual items behaved quite differently, but total scores showed "remarkably similar correlational patterns".</p><span class="chip red" style="align-self:start">Leans multiple choice</span><p class="ref">Bridgeman, B. (1992). <i>Journal of Educational Measurement, 29</i>(3), 253–271. <a href="https://doi.org/10.1111/j.1745-3984.1992.tb00377.x">doi:10.1111/j.1745-3984.1992.tb00377.x</a></p></article>
+   <article class="paperref"><span class="theme">Is multiple choice easier because of back-solving?</span><h3>Effects of response format on difficulty of SAT-mathematics items: It's not the strategy</h3><p>Videotaped students solving parallel items. Differences in difficulty "did not correspond to differences in strategy choice"; the authors point to comprehension demands instead.</p><span class="chip grey" style="align-self:start">Nuanced</span><p class="ref">Katz, I. R., Bennett, R. E., &amp; Berger, A. E. (2000). <i>Journal of Educational Measurement, 37</i>(1), 39–57. <a href="https://doi.org/10.1111/j.1745-3984.2000.tb01075.x">doi:10.1111/j.1745-3984.2000.tb01075.x</a></p></article>
+   <article class="paperref"><span class="theme">Can multiple choice test complex thinking?</span><h3>Cognitive complexity and the comparability of multiple-choice and constructed-response test formats</h3><p>College students took exams half in each format. The formats "measure similar constructs at different levels of complexity".</p><span class="chip grey" style="align-self:start">Nuanced</span><p class="ref">Hancock, G. R. (1994). <i>Journal of Experimental Education, 62</i>(2), 143–157. <a href="https://doi.org/10.1080/00220973.1994.9943836">doi:10.1080/00220973.1994.9943836</a></p></article>
+   <article class="paperref"><span class="theme">Can teachers mark reliably?</span><h3>Interrater reliability in large-scale assessments: Can teachers score national tests reliably without external controls?</h3><p>Five teachers scored 99 Swedish national math tests independently, without training. Reliability was "acceptable and in many cases fairly high", though lower on some single items.</p><span class="chip" style="align-self:start">Leans written work</span><p class="ref">Lind Pantzare, A. (2015). <i>Practical Assessment, Research &amp; Evaluation, 20</i>(9). <a href="https://doi.org/10.7275/y2en-zm89">doi:10.7275/y2en-zm89</a> · <a href="https://files.eric.ed.gov/fulltext/EJ1059756.pdf">free PDF</a></p></article>
+   <article class="paperref"><span class="theme">What does the task make students do?</span><h3>The relation between types of assessment tasks and the mathematical reasoning students use</h3><p>On Swedish national-test tasks that resembled textbook exercises, students mostly recalled facts or algorithms. Unfamiliar tasks "mostly elicited creative mathematically founded reasoning". Task design matters, not just format.</p><span class="chip grey" style="align-self:start">Nuanced</span><p class="ref">Boesen, J., Lithner, J., &amp; Palm, T. (2010). <i>Educational Studies in Mathematics, 75</i>(1), 89–105. <a href="https://doi.org/10.1007/s10649-010-9242-9">doi:10.1007/s10649-010-9242-9</a></p></article>
+   <article class="paperref"><span class="theme">How do tests shape teaching?</span><h3>High-stakes testing and curricular control: A qualitative metasynthesis</h3><p>Across 49 studies, high-stakes tests mostly narrowed content and pushed teacher-centered teaching, but in "a significant minority of cases" they broadened it. Effects are "highly dependent on the structures of the tests themselves".</p><span class="chip grey" style="align-self:start">Nuanced</span><p class="ref">Au, W. (2007). <i>Educational Researcher, 36</i>(5), 258–267. <a href="https://doi.org/10.3102/0013189X07306523">doi:10.3102/0013189X07306523</a></p></article>
+   <article class="paperref"><span class="theme">What do students learn from the test itself?</span><h3>The positive and negative consequences of multiple-choice testing</h3><p>Taking a multiple-choice test boosted later recall, but reading wrong options led some students to remember them as true: MC tests "may inadvertently lead to the creation of false knowledge". (Undergraduates, general knowledge, not math.)</p><span class="chip grey" style="align-self:start">Nuanced</span><p class="ref">Roediger, H. L., III, &amp; Marsh, E. J. (2005). <i>Journal of Experimental Psychology: Learning, Memory, and Cognition, 31</i>(5), 1155–1159. <a href="https://doi.org/10.1037/0278-7393.31.5.1155">doi:10.1037/0278-7393.31.5.1155</a></p></article>
+  </div>
+ </div>
+</section>
 
-<div class="tip" id="tip" role="status"></div>
+<footer class="band sources" id="sources">
+ <div class="wrap">
+  <p class="kicker">8 · Sources</p>
+  <h2>Sources</h2>
+  <h3>Swedish national tests (PRIM-gruppen, Stockholm University, for Skolverket)</h3>
+  <ul>
+   <li><a href="https://www.su.se/enheter/prim-gruppen/nationella-prov/arskurs-9">Released year-9 tests</a>, 1998–2019, Swedish and English</li>
+   <li><a href="https://www.su.se/download/18.1c7635ca19b2be312be2bbc/1767773806691/a%CC%8Ak%209%202019%20engelsk%20(Hela%20materialet).zip">Year 9, 2019: official English translation (ZIP)</a>, source of the task wording · <a href="https://www.su.se/download/18.2b7477cb199a332c2a824ac/1759930352524/%C3%85k%209%202019%20Ma%20Delprov%20D%C3%85k%209%202019%20Ma%20Delprov%20D.pdf">Part D in Swedish (PDF)</a></li>
+   <li><a href="https://www.su.se/download/18.1c7635ca19b2be312be2bb9/1767773552549/A%CC%8Ak%209%202019%20Ma%20Bedo%CC%88mningsanvisningar%202.pdf">Year 9, 2019: Bedömningsanvisningar 2 (official marking guide, PDF)</a>: criteria pp. 10–11, scored student solutions pp. 31–39, 2019 grade limits</li>
+   <li><a href="https://www.su.se/enheter/prim-gruppen/nationella-prov/niva-1-kurs-1">Released upper-secondary Math 1 tests</a> · <a href="https://www.su.se/download/18.2dd14ace199c907e2a83771/1760618881472/Ma%201c%20VT%202017%20(Hela%20materialet%20inklusive%20engelsk%20version).zip">Math 1c, spring 2017: complete package incl. English version and marking guides (ZIP)</a>: criteria pp. 13–14, student solutions pp. 28–31 of Bedömningsanvisningar 2 · <a href="https://www.su.se/download/18.2b7477cb199a332c2a8264c/1759930391151/KPVT%202017%20Ma%201c%20Delprov%20DKPVT%202017%20Ma%201c%20Delprov%20D.pdf">Part D in Swedish (PDF)</a></li>
+   <li><a href="https://www.su.se/download/18.13d5b9301a1f8c3cca91155/1795783371493/PRIM_resultatrapport_NP9%202026.pdf">PRIM-gruppen, Report 2026:1: results of the year-9 national test 2025/2026 (PDF)</a>: test parts, grade limits, grade distribution, planned digital format</li>
+   <li><a href="https://www.regeringen.se/regeringsuppdrag/2026/02/andring-av-uppdraget-till-statens-skolverk-att-digitalisera-de-nationella-proven-m.m">Swedish government, Feb 2026: changed assignment on digitalising national tests</a></li>
+  </ul>
+  <h3>Illinois and US tests</h3>
+  <ul>
+   <li><a href="https://www.isbe.net/Documents/IAR-Tech-Report-2024-2025.pdf">ISBE / Pearson: IAR Technical Report 2024–2025 (PDF)</a>: blueprint (Table 2.4), item types and points (Table 2.8), testing times (Table 2.6), human scoring</li>
+   <li><a href="https://www.isbe.net/Documents/ISBE-Math-Test-Scoring-Expectations.pdf">ISBE: Scoring expectations for constructed-response math questions (PDF)</a> · <a href="https://il.mypearsonsupport.com/practice-items/">IAR practice items</a></li>
+   <li><a href="https://www.isbe.net/Pages/HS-Assessment.aspx">ISBE: High school assessment</a>: transition to the ACT from 2024–25</li>
+   <li><a href="https://www.act.org/content/act/en/products-and-services/the-act/test-changes/enhancements.html">ACT: test enhancements</a> (45 questions, 50 minutes; four answer choices) · <a href="https://studentblog.act.org/the-new-act-test">ACT: enhanced ACT for state and district testers from spring 2026</a></li>
+   <li><a href="https://satsuite.collegeboard.org/digital/whats-on-the-test/math/student-produced">College Board: SAT student-produced responses</a></li>
+  </ul>
+  <h3>International results</h3>
+  <ul>
+   <li><a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/sweden_a502fd30-en.html">OECD: PISA 2025 country note, Sweden</a> · <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/united-states_0c8cbc7c-en.html">United States</a> · <a href="https://via.tt.se/pressmeddelande/4531809/pisa-2025-fortsatt-nedgang-for-15-aringar-i-sverige-och-andra-lander">Skolverket press release</a> · <a href="https://chalkbeat.org/2026/09/08/pisa-results-2025-show-us-gaining-as-other-countries-decline">Chalkbeat on US results</a></li>
+   <li><a href="https://timss2023.org/wp-content/uploads/2024/11/1-2-1_ach-g8m-dist.pdf">TIMSS 2023 grade 8 math results (PDF)</a> · <a href="https://www.svt.se/nyheter/inrikes/svenska-elevers-kunskaper-i-matte-presenteras">SVT/Skolverket: Sweden 517, EU/OECD average 506</a></li>
+  </ul>
+  <h3>Marking reliability</h3>
+  <ul>
+   <li><a href="https://skolinspektionen.se/globalassets/02-beslut-rapporter-stat/granskningsrapporter/ovriga-publikationer/2012/omrattning/omrattning-2012.pdf">Skolinspektionen (2012): re-marking of national tests, round 3 (PDF)</a>: includes math; "firmer frames for right and wrong answers"</li>
+   <li><a href="https://www.skolinspektionen.se/globalassets/02-beslut-rapporter-stat/granskningsrapporter/regeringsrapporter/redovisning-av-regeringsuppdrag/2021/slutrapport_omg.11_slutgiltig.pdf">Skolinspektionen (2021): re-marking of 2019 tests (PDF)</a>: Swedish, English and science (not math); original markers more generous in 35% of cases, stricter in 21%</li>
+  </ul>
+  <p class="fine">Compiled November 2026. Task wording is quoted from the official English translations (© Skolverket); Swedish national tests are released for public use once they're no longer reused. Marking criteria, comments and student solutions are our translations from the official Swedish marking guides. Multiple-choice versions were written for this page: options marked "real" are answers that actual students gave in the guide; the others are labelled as ours. ACT and IAR items are copyrighted, so we link to official practice items instead. PISA 2022 figures (Sweden 482, US 465, OECD 472) are from the OECD's 2022 release.</p>
+ </div>
+</footer>
 
 <script>
 {
-const T=[
- {id:'park',label:'Water park tickets',pts:'(1/1/1)',
-  text:'A family of two adults and three teenagers pays 1,025 kr for water park tickets. Teenagers get 30% off the adult price. What does one adult ticket cost?',
-  opts:[['205 kr','Splits 1,025 by 5 people and ignores the discount.'],['250 kr',''],['293 kr','Treats the discount as 50% instead of 30%.'],['353 kr','Charges teens 30% of the price instead of 70%.']],right:1,
-  shortcut:'Shortcut: try each option. 2 × 250 + 3 × 175 = 1,025. Found with no equation, and the sheet can’t tell the difference.',
-  hand:'Adult = x kr   Teen = 0.7x kr\n2x + 3 · 0.7x = 1025\n2x + 2.1x = 1025\n4.1x = 1025\nx = 250\nCheck: 500 + 3 · 175 = 1025 ✓\nAnswer: 250 kr',
-  guide:[['E','A valid start, e.g. writing the teen price as 70% of the adult price, or testing a price against 1,025 kr.'],['C','Reaches 250 kr with a correct method: an equation, or systematic trial and check.'],['A','A general method (an equation) that is complete, clear and easy for someone else to follow.']]},
- {id:'bottles',label:'Water bottles',pts:'(0/2/2)',
-  text:'A shop sells large water bottles for 15 kr and small ones for 9 kr. One day it sold 93 bottles for 1,065 kr in total. How many large bottles did it sell?',
-  opts:[['38',''],['55','The number of small bottles.'],['71','1,065 ÷ 15, ignoring the small bottles.'],['47','Roughly half of 93.']],right:0,
-  shortcut:'Shortcut: try each option. 38 × 15 + 55 × 9 = 570 + 495 = 1,065. Done in under a minute.',
-  hand:'Large = s   Small = 93 − s\n15s + 9(93 − s) = 1065\n15s + 837 − 9s = 1065\n6s = 228\ns = 38\nCheck: 570 + 495 = 1065 ✓\nAnswer: 38 large bottles',
-  guide:[['C','A method that uses both facts (93 bottles and 1,065 kr), e.g. trial and improvement with both totals checked.'],['C','The correct answer, 38, reached with that method.'],['A','Sets up and solves an equation, or gives equally general reasoning.'],['A','A well-structured solution with clear notation that someone else can follow.']]},
- {id:'prob',label:'Win twice',pts:'(0/0/2)',
-  text:'In a game, every play has the same chance of winning. The probability of winning twice in a row is 0.04. What is the probability of winning the first play and losing the second?',
-  opts:[['0.16',''],['0.96','1 − 0.04, the chance of not winning twice.'],['0.2','The chance of one win, not the asked-for outcome.'],['0.032','0.04 × 0.8, mixing up which probability to multiply.']],right:0,
-  shortcut:'Harder to back-solve, but 0.96 and 0.2 are classic traps. A student who eliminates them can guess with 50/50 odds and still score.',
-  hand:'P(win) = p\np · p = 0.04  →  p = 0.2\nP(lose) = 1 − 0.2 = 0.8\nP(win, then lose) = 0.2 · 0.8\n= 0.16\nAnswer: 0.16',
-  guide:[['A','Works out that one win has probability 0.2 and explains why (p · p = 0.04).'],['A','Reaches 0.16 with a justified calculation. This task only gives A-level points.']]}
-];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cur=0,drafts={};
-function renderPicker(){$('picker').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(t.label)}</button>`).join('')}
-function load(i){
- drafts[T[cur].id]=$('work').value;cur=i;const t=T[i];renderPicker();
- $('taskText').textContent=t.text;
- $('taskSrc').textContent='Sweden, year 9 national test 2019, Delprov D. Points: '+t.pts+' (E/C/A).';
- $('bubbles').innerHTML=t.opts.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><span class="dot">${'ABCD'[k]}</span>${esc(o[0])}</button>`).join('');
- $('mcFeedback').hidden=true;$('svFeedback').hidden=true;$('work').value=drafts[t.id]||'';
- $('reveal').textContent='Show the scoring guide';
-}
-$('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
-$('bubbles').addEventListener('click',e=>{
- const b=e.target.closest('.opt');if(!b)return;const t=T[cur],k=+b.dataset.k;
- document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===b));
- const ok=k===t.right,f=$('mcFeedback');
- f.innerHTML=(ok?`<p class="verdict" style="color:var(--good)">Correct: 1 point.</p>`:`<p class="verdict" style="color:var(--red)">Not quite: 0 points.</p><p>${esc(t.opts[k][1])}</p>`)+`<p>${esc(t.shortcut)}</p><p class="small">Either way, the score sheet records one letter. It can't show whether a student guessed, back-solved or understood.</p>`;
- f.hidden=false;
-});
-$('reveal').addEventListener('click',()=>{
- const t=T[cur],f=$('svFeedback'),w=$('work').value.trim();
- const mine=w?`<p class="small">Compare your working with the guide. Points are awarded for what is shown, so a correct method with a slip can still earn E and C points.</p>`:'';
- f.innerHTML=`<p class="small">A full solution might look like this:</p><div class="hand">${esc(t.hand)}</div><ul class="pts">${t.guide.map(g=>`<li><b>${g[0]}</b><span>${esc(g[1])}</span></li>`).join('')}</ul><p class="zero">The answer alone, with no working: <b>0 points.</b></p>${mine}`;
- f.hidden=false;$('reveal').textContent='Update after editing';
-});
-load(0);
+const fmt=s=>esc(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');
+const LV=['E','C','A'];
+const pstr=p=>p.join('/');
+const sum=a=>a.reduce((x,y)=>x+y,0);
 
+/* ---------------- DATA: all task text, criteria and student work from the sources listed on the page ---------------- */
+const Y9='Year 9 national test, 2019 · Part D';
+const M1='Math 1c national test, spring 2017 · Part D';
+const TASKS={
+ms:[
+{id:'tickets',tab:'Water park tickets',num:'task 26',test:Y9,max:[1,1,1],aids:'Calculator and formula sheet allowed',
+ stem:['A family of two adults and three youths are visiting Waterland. The adults pay full price. The youths get 30% discount on the price. All five pay a total of 1 025 Swedish Crowns.'],
+ ask:'What does an adult ticket cost?',
+ answer:'250 kr',
+ opts:[{t:'204.58 kr',real:'Student 3 below',why:'A real answer: student 3 wrote a correct equation, then slipped while solving it.'},
+       {t:'205 kr',why:'1,025 ÷ 5: splits the bill evenly and ignores the discount.'},
+       {t:'250 kr',ok:1},
+       {t:'353.45 kr',why:'1,025 ÷ 2.9: has the youths paying 30% of the price instead of getting 30% off.'}],
+ trick:'You can skip the algebra entirely: try 250, and 2 · 250 + 3 · 175 = 1,025. Student 2 below did exactly that.',
+ crit:[['E','Shows the price of a youth ticket in relation to the price of an adult ticket.'],['C','Uses a working method to calculate the ticket price, or verifies the correct ticket price.'],['A','Shows how the ticket price was determined, and the answer is correct.']],
+ guide:'Marking guide pp. 10 and 31',model:3,
+ students:[
+  {pts:[1,0,0],pick:null,note:'Shows that the price of a youth ticket is 70% of the price of an adult ticket.',
+   lines:['1           2           3      4      5','full price  full price  30%   30%   30%','','100% − 30% = 70% = 0.7']},
+  {pts:[1,1,0],pick:2,note:'Starts from the adult price in the calculations and verifies that the ticket prices add up.',
+   lines:['I tried my way forward and this is what I got.','   Adult 250 kr','   2 · 250 = 500','   30% of 250 = 75','   250 − 75 = 175','   175 · 3 = 525','   500 + 525 = 1025']},
+  {pts:[1,1,0],pick:0,note:'Writes a correct equation for the ticket price but does not solve the equation correctly.',
+   lines:['I know:','2 adults:   x = 204.58 kr','3 youths:   0.7x','Total:   1025 kr','','2x + 3(0.7 · x) = 1025','2x + 2.1 + 3x = 1025','5x + 2.1 − 2.1 = 1025 − 2.1','5x = 1022.9','5x / 5 = 1022.9 / 5','x = 204.58   Answer: 204.58 kr is the','                     price without discount']},
+  {pts:[1,1,1],pick:2,note:'',
+   lines:['2 + 0.7 + 0.7 + 0.7 = 4.1','the family pays the price of 4.1 full-price tickets','1025 / 4.1 = 250 kr per ticket','Answer: Without discount a ticket costs 250 kr']}
+ ]},
+{id:'antarctica',tab:'Antarctica in °F',num:'task 30 b',test:Y9,max:[1,1,1],aids:'Calculator and formula sheet allowed',
+ stem:['Antarctica is one of the coldest places on Earth. The lowest temperature recorded there is –93.2 °C.'],
+ formula:'T_{C} = 5(T_{F} − 32) / 9',
+ dim:'T_{C} = temperature in °C, T_{F} = temperature in °F. (Part a of the same task converts Death Valley\'s record of 134 °F to °C.)',
+ ask:'How many degrees is that equivalent to in °F?',
+ answer:'−135.76 °F (any answer from −136 to −135 accepted)',allReal:1,
+ opts:[{t:'−199.76 °F',real:'Student 3',why:'A real answer: student 3 solved the equation step by step but slipped with a negative number (−838.8 + 160).'},
+       {t:'−174.16 °F',real:'Student 1',why:'A real answer: student 1 used +93.2 and did the steps in the wrong order.'},
+       {t:'−161.36 °F',real:'Student 2',why:'A real answer: student 2 handled the negative number but added 32 before dividing.'},
+       {t:'−135.76 °F',ok:1},
+       {t:'+135.76 °F',real:'Student 4',why:'A real answer: student 4 rearranged the formula correctly but used +93.2 instead of −93.2.'}],
+ trick:'Every wrong option here is a real student\'s answer from the marking guide. Three of those four students still earned C points for a working method.',
+ crit:[['E','Starts a solution, e.g. multiplies T_{C} by 9 or tests some value.'],['C','Shows a method for calculating T_{F}, even if negative numbers or some step is not handled correctly, or solves the whole task by trial and improvement.'],['A','The working is easy to follow and the answer is correct.']],
+ guide:'Marking guide pp. 11 and 35–36',model:4,
+ students:[
+  {pts:[1,0,0],pick:1,note:'Starts solving the equation, but uses a positive value for T_{C}. Does not handle all the steps in the right order.',
+   lines:['93.2 × 9 = 838.8','838.8 + 32 = 870.8','870.8 / 5 = 174.16','Answer: −174.16 °F']},
+  {pts:[1,1,0],pick:2,note:'Handles calculations with negative numbers, but not all steps of solving the equation in the right order.',
+   lines:['°C = 5(°F − 32) / 9','−93.2 · 9 = (−838.8)','(−838.8) + 32 = (−806.8)','(−806.8) / 5 = (−161.36) °F','        ( −161.36 °F )']},
+  {pts:[1,1,0],pick:0,note:'Shows the whole equation solution, but does not handle negative numbers in all calculations.',
+   lines:['T_{C} = −93.2','−93.2 = 5(x − 32) / 9   · 9','−93.2 · 9 = −838.8','−838.8 = 5(x − 32)','−838.8 = 5x − 160     (+160 both sides)','−998.8 / 5 = 5x / 5','x = −199.76','Testing if it is right:','   5(−199.76 − 32) / 9 = −93.2','Answer: It is −199.76 °F.']},
+  {pts:[1,1,0],pick:4,note:'Shows a method for calculating the temperature in °F by solving for T_{F}. Uses a positive value for T_{C}, so the answer is not correct.',
+   lines:['T_{C} = 5(T_{F} − 32) / 9','T_{C} · 9 = 5(T_{F} − 32)','T_{C} · 9/5 = T_{F} − 32','T_{C} · 9 ÷ 5 + 32 = T_{F}','93.2 · 9 ÷ 5 + 32 = 135.76']},
+  {pts:[1,1,1],pick:3,note:'Shows a method for calculating T_{F} and handles calculations with negative numbers. The working is easy to follow and the answer is correct.',
+   lines:['(−93.2) · 9 = (−838.8)','(−838.8) ÷ 5 = (−167.76)','(−167.76) + 32 = (−135.76) °F']},
+  {pts:[1,1,1],pick:3,note:'',
+   lines:['9 · (−93.2) = −838.8','−838.8 = 5(T_{F} − 32)','−838.8 = 5T_{F} − 160','   +160          +160','−678.8 / 5 = 5T_{F} / 5','−135.76 = T_{F}','Answer: It corresponds to −135.76 °F']}
+ ]},
+{id:'bottles',tab:'Water bottles',num:'task 32',test:Y9,max:[0,2,2],aids:'Calculator and formula sheet allowed',
+ stem:['A shop sells large and small bottles of water. A large bottle costs 15 Swedish Crowns and a small bottle costs 9 Swedish Crowns. One day the shop sold 93 bottles for a total of 1 065 Swedish Crowns.'],
+ ask:'How many large bottles did the shop sell?',
+ answer:'38 large bottles',
+ opts:[{t:'38',ok:1},
+       {t:'47',why:'Roughly half of 93: a guess.'},
+       {t:'55',why:'The number of small bottles: the right system, solved for the wrong unknown.'},
+       {t:'71',why:'1,065 ÷ 15: ignores the small bottles.'}],
+ trick:'Or plug in the options: 38 · 15 + 55 · 9 = 1,065. Student 3 below did exactly that, and the official guide gives it 1 point of 4.',
+ crit:[['C','Starts a solution, e.g. interprets the problem algebraically, calculates the revenue if all bottles were one kind, or verifies correct values.'],['C','Writes an equation in one variable, or an arithmetic method that uses the number of bottles, a bottle price and the total revenue, or solves the problem by trial and improvement.'],['A','Solves the problem with an efficient method (arithmetic or algebraic) and gives the correct answer.'],['A','A well-structured, efficient solution with correct mathematical language.']],
+ guide:'Marking guide pp. 11 and 38–39',model:4,
+ students:[
+  {pts:[0,1,0],pick:null,note:'Starts a solution by writing expressions for the number of small and large bottles with the variable x.',
+   lines:['Large: 15 kr','Small: 9 kr','93 bottles = 1065','Assume number of large bottles x','small bottles (93 − x)','(93 − x) + x = 1065','x / 15 = the answer']},
+  {pts:[0,1,0],pick:null,note:'Starts a solution by writing a system of equations.',
+   lines:['x + y = 93','15x + 9y = 1065']},
+  {pts:[0,1,0],pick:0,note:'Verifies correct values.',
+   lines:['Large bottle 15 kr','small bottle 9 kr','38 · 15 + 55 · 9 = 1065   Answer: 38 large bottles']},
+  {pts:[0,2,0],pick:0,note:'Solves the problem by trial and improvement that is easy to follow. The answer is correct.',
+   lines:['93 bottles = 1065 kr','small bottle = 9 kr','large bottle = 15 kr','15x + 9y = 1065     y + x = 93 in total','15 · 35 + 9 · 58 = 1047','15 · 40 + 9 · 53 = 1077','15 · 37 + 9 · 56 = 1059','15 · 38 + 9 · 55 = 1065','Answer: the shop sold 38 large bottles']},
+  {pts:[0,2,2],pick:0,note:'Solves the problem with an efficient arithmetic method. The solution is well structured and the mathematical language is correct.',
+   lines:['93 · 9 = 837','1065 − 837 = 228','15 − 9 = 6','228 / 6 = 38      Answer: 38 large bottles']},
+  {pts:[0,2,2],pick:0,note:'',
+   lines:['assume that x is the number of large bottles and y small','x + y = 93     x = 93 − y','15x + 9y = 1065','15(93 − y) + 9y = 1065','1395 − 15y + 9y = 1065','1395 − 6y = 1065','−6y = −330','330 / 6 = 6y / 6       y = 55','55 = y                  x = 93 − 55 = 38','Answer: 38 large bottles.']}
+ ]}
+],
+hs:[
+{id:'prizes',tab:'Prize money',num:'task 22',test:M1,max:[1,1,1],aids:'Digital tools, formula sheet and ruler allowed',
+ stem:['Oskar wins SEK x in a competition.','Ahmed wins 40 % more than Oskar.','Stina wins 20 % less than Oskar.'],
+ ask:'How many percent bigger is Ahmed\'s prize compared to Stina\'s?',
+ answer:'75 %',
+ opts:[{t:'17 %',real:'Student 1',why:'A real answer: student 1 wrote Stina\'s prize as 1.2x instead of 0.8x, then divided.'},
+       {t:'20 %',why:'40 − 20: subtracts the percentages.'},
+       {t:'60 %',why:'40 + 20: adds the percentages. It\'s also the gap in kronor if Oskar wins 100 (140 − 80), before dividing by Stina\'s 80.'},
+       {t:'75 %',ok:1}],
+ trick:'Pick x = 100: Ahmed gets 140, Stina 80, and 60 / 80 = 75%. That reaches the answer without the general argument that earns the A point.',
+ crit:[['E','Starts a solution: finds a change factor, or picks a value for Oskar\'s prize and calculates Ahmed\'s or Stina\'s prize.'],['C','An acceptable solution with the correct answer.'],['A','…and the relationship is shown in general.']],
+ guide:'Marking guide pp. 13 and 28',model:2,
+ students:[
+  {pts:[1,0,0],pick:0,note:'Finds a change factor.',
+   lines:['Ö = x','A = 1.4x','S = 1.2x','Ahmed has y% bigger prize','y = 1.4x / 1.2x = 1.16 ≈ 17% bigger prize','Answer: 17% bigger']},
+  {pts:[1,1,0],pick:3,note:'Shows it for one value.',
+   lines:['Oskar wins 100 kr','Ahmed   40% of 100   0.4 · 100 = 40','        100 + 40 = 140','Stina   20%   0.2 · 100 = 20','        100 − 20 = 80','140 − 80 = 60     60 / 80 = 0.75 = 75%']},
+  {pts:[1,1,1],pick:3,note:'',
+   lines:['Osk = x','Ahm = x · 1.4','Sti = x · 0.8','1.4 / 0.8 = 1.75      Answer: 75% bigger']}
+ ]},
+{id:'poll',tab:'Opinion poll',num:'task 23',test:M1,max:[1,1,1],aids:'Digital tools, formula sheet and ruler allowed',
+ stem:['The Social Democrats received 33.4 % of all votes in an opinion poll. This was an increase of 1.7 percentage points compared to the previous poll. The Moderates increased by 1.2 percentage points to 23.6 %.','Kalle claims that the increases are equally large.'],
+ ask:'How can Kalle have been reasoning?',
+ answer:'e.g. "Both increase by about 5 %" (relative to the previous poll)',
+ mcask:'Bubble-sheet version, ours: which reasoning supports Kalle\'s claim?',
+ opts:[{t:'Each increase is about 5 % of the party\'s new result (1.2 ÷ 23.6 and 1.7 ÷ 33.4).',real:'Student 1',why:'This is a real student\'s reasoning (student 1 below). It lands on "equally large", but measures against the wrong base.'},
+       {t:'Both increases round to about 1.5 percentage points.',why:'Rounding 1.2 and 1.7 to the same number: not a defensible comparison.'},
+       {t:'Compared with each party\'s previous result, both grew by about 5.4 %.',ok:1},
+       {t:'Each party\'s previous result is about 95 % of its new one.',real:'Student 2',why:'Close to student 2\'s reasoning (31.7 ÷ 33.4 ≈ 0.95): true, but it describes old ÷ new, not the increase.'}],
+ trick:'This only works as multiple choice because an item writer predicted the wrong-base mistake and turned it into option A. On paper, student 1 reached Kalle\'s conclusion with the wrong base, and the guide gives 0 points.',
+ crit:[['E','Calculates the percentage for one of the parties in the previous poll.'],['C','Calculates the percentage increase for one party.'],['A','A solution with an acceptable answer.']],
+ guide:'Marking guide pp. 13 and 29',
+ ours:['Previous poll:','  S: 33.4 − 1.7 = 31.7 %','  M: 23.6 − 1.2 = 22.4 %','Increase S: 1.7 / 31.7 ≈ 0.054 = 5.4 %','Increase M: 1.2 / 22.4 ≈ 0.054 = 5.4 %','Kalle compared the increases in per cent,','not in percentage points: both ≈ 5 %.'],
+ students:[
+  {pts:[0,0,0],pick:0,note:'The student uses the wrong original value in the percentage calculation.',
+   lines:['1.2 / 23.6 = 0.05 ≈ 5%      1.7 / 33.4 = 0.05 ≈ 5%','','Answer: Both are equally large.']},
+  {pts:[1,0,0],pick:3,note:'',
+   lines:['33.4 − 1.7 = 31.7%','In the last election the Social Democrats got 31.7% of the votes.','23.6 − 1.2 = 22.4%','The Moderates got 22.4% of the votes in the last election.','Increase (Soc. Dem.) = old/new = 31.7 / 33.4 ≈ 0.9491','Increase (Moderates) = 22.4 / 23.9 [sic] ≈ 0.94915','Answer: They have almost the same increase in percent.','Moderates 94.915% and Social Democrats 94.91%.']}
+ ]},
+{id:'doubling',tab:'Doubling time',num:'task 27 c',test:M1,max:[0,0,2],aids:'Digital tools, formula sheet and ruler allowed',
+ stem:['The population in a city district is increasing. The time it takes the population to double depends on the average percentage increase per year. A rule of thumb is that the doubling time is equal to 70 divided by the percentage increase per year in percent.'],
+ dim:'Parts a and b: write the rule of thumb as a formula, then use it for a doubling time of 14 years (answer: 5 %).',
+ ask:'c) Use another method than the rule of thumb and find a more exact value for the percentage increase per year required for the population to double in 14 years. Give your answer to two decimal places.',
+ answer:'5.08 %',
+ opts:[{t:'5.00 %',real:'Students 1 and 2',why:'The rule-of-thumb answer from part b. Both real students below ended here.'},
+       {t:'5.08 %',ok:1},
+       {t:'7.14 %',why:'100% ÷ 14: assumes the same number of people is added every year (linear growth).'},
+       {t:'14.29 %',why:'2 ÷ 14: divides the doubling factor by the years.'}],
+ trick:'A calculator and the options do the work: 1.0508^{14} ≈ 2.00.',
+ crit:[['A','Writes an acceptable equation.'],['A','A solution with the correct answer.']],
+ guide:'Marking guide pp. 14 and 31',
+ ours:['Yearly growth factor x:','x^{14} = 2','x = 2^{1/14} ≈ 1.050757','Answer: about 5.08 % per year'],
+ students:[
+  {pts:[0,0,0],pick:0,note:'',
+   lines:['x^{14} = 2x','x = 1.05','Answer: 5%']},
+  {pts:[0,0,1],pick:0,note:'An acceptable equation is written.',
+   lines:['x^{14} = 2','x = 2^{1/14}','x ≈ 1.05','Answer: 5%']}
+ ]}
+]};
+
+/* ---------------- state ---------------- */
+let level='ms',cur={ms:0,hs:0};
+const drafts={},marks={},revealed={},mcPick={},checks={};
+const key=(t,i)=>t.id+':'+i;
+const T=()=>TASKS[level][cur[level]];
+
+/* ---------------- level toggle ---------------- */
+const lvBtns=[...document.querySelectorAll('.level button')],thumb=document.querySelector('.level .thumb');
+function placeThumb(){const b=lvBtns.find(b=>b.dataset.level===level);thumb.style.width=b.offsetWidth+'px';thumb.style.transform=`translateX(${b.offsetLeft-3}px)`}
+function setLevel(l,push){
+ saveDraft();level=l;document.body.dataset.level=l;
+ lvBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===l));placeThumb();
+ if(push){const u=new URL(location);u.searchParams.set('level',l);history.replaceState(null,'',u)}
+ try{localStorage.setItem('syw-level',l)}catch(e){}
+ renderTask();
+}
+lvBtns.forEach(b=>b.addEventListener('click',()=>setLevel(b.dataset.level,true)));
+addEventListener('resize',placeThumb);
+
+/* ---------------- task rendering ---------------- */
+function saveDraft(){const t=T();if(t)drafts[t.id]=$('work').value}
+function renderPicker(){
+ $('picker').innerHTML=TASKS[level].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur[level]}">${esc(t.tab)}<span class="n">${esc(t.num)}</span></button>`).join('');
+}
+function renderTask(){
+ const t=T();renderPicker();
+ $('task').innerHTML=`<div class="meta"><span class="chip">Real task</span><span>${esc(t.test)}, ${esc(t.num)}</span><span class="pts" title="E/C/A points">Points ${pstr(t.max)} (E/C/A)</span></div>
+ <blockquote class="stem">${t.stem.map(s=>`<p>${fmt(s)}</p>`).join('')}${t.formula?`<p><span class="formula">${fmt(t.formula)}</span></p>`:''}${t.dim?`<p class="dim">${fmt(t.dim)}</p>`:''}<p class="ask">${fmt(t.ask)} <span class="pts">(${pstr(t.max)})</span></p></blockquote>
+ <p class="cite">Official English translation, quoted word for word. ${esc(t.aids)}.</p>`;
+ const p=mcPick[t.id];
+ $('bubbles').innerHTML=(t.mcask?`<p class="small" style="margin:0 0 4px">${esc(t.mcask)}</p>`:'')+t.opts.map((o,k)=>`<button type="button" class="opt${p===k?' on':''}" data-k="${k}"><span class="dot">${'ABCDE'[k]}</span><span>${esc(o.t)}</span></button>`).join('');
+ p==null?($('mcFeedback').hidden=true):showMc(p);
+ $('work').value=drafts[t.id]||'';
+ $('work').placeholder=t.id==='tickets'?'Let the adult price be x…':'Show your working here…';
+ checks[t.id]?showGuide():($('svFeedback').hidden=true,$('reveal').hidden=false);
+ renderCards();
+}
+$('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;saveDraft();cur[level]=+b.dataset.i;renderTask()});
+
+/* bubble sheet */
+function showMc(k){
+ const t=T(),o=t.opts[k],f=$('mcFeedback');
+ const origin=o.ok?'':o.real?`<span class="chip red">Real student answer · ${esc(o.real)}</span>`:`<span class="chip grey">Distractor we wrote</span>`;
+ f.innerHTML=(o.ok?`<p class="verdict ok">✓ Correct: 1 point</p>`:`<p class="verdict no">✗ Not quite: 0 points</p><p style="margin:0 0 6px">${origin}</p><p>${esc(o.why)}</p>`)+
+ `<p class="callout">${fmt(t.trick)}</p><p class="note" style="margin-top:10px">Either way the sheet records one letter. It can't tell a guess from a back-solve from real understanding.${t.allReal?' <b>On this task, every wrong option is a real student\'s answer.</b>':''}</p>`;
+ f.hidden=false;
+}
+$('bubbles').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;const k=+b.dataset.k;mcPick[T().id]=k;
+ document.querySelectorAll('#bubbles .opt').forEach(o=>o.classList.toggle('on',o===b));showMc(k);
+});
+
+/* squared paper → official criteria checklist */
+function showGuide(){
+ const t=T(),c=checks[t.id]||(checks[t.id]=t.crit.map(()=>false)),f=$('svFeedback');
+ const got=[0,0,0];t.crit.forEach((cr,i)=>{if(c[i])got[LV.indexOf(cr[0])]++});
+ const model=t.model!=null?{title:`Full marks in the official guide: student ${t.model+1}`,lines:t.students[t.model].lines}:{title:'Our worked solution (the guide prints no full-mark example)',lines:t.ours};
+ const wrote=$('work').value.trim();
+ f.innerHTML=`<p class="small" style="margin:10px 0 0">${wrote?'Check each criterion your solution meets.':'Tick what a solution would need to show.'} These are the official criteria, translated:</p>
+ <ul class="crit">${t.crit.map((cr,i)=>`<li><label><input type="checkbox" data-c="${i}"${c[i]?' checked':''}><span class="lv ${cr[0]}">+${cr[0]}</span><span>${fmt(cr[1])}</span></label></li>`).join('')}</ul>
+ <p class="tally">Your score: <span class="chip">${pstr(got)}</span> <span class="small" style="font-weight:400">of ${pstr(t.max)} · ${sum(got)} of ${sum(t.max)} points</span></p>
+ <p class="callout blue">The correct answer alone, with no working: <b>0 points.</b> Correct answer: ${fmt(t.answer)}.</p>
+ <div class="model"><p class="small" style="margin:0 0 6px"><b>${esc(model.title)}</b></p><div class="paper"><ul class="lines">${model.lines.map(l=>`<li>${fmt(l)||'&nbsp;'}</li>`).join('')}</ul></div></div>
+ <p class="note" style="margin-top:8px">Source: ${esc(t.guide)}.</p>`;
+ f.hidden=false;$('reveal').hidden=true;
+}
+$('reveal').addEventListener('click',()=>{checks[T().id]=checks[T().id]||T().crit.map(()=>false);showGuide()});
+$('svFeedback').addEventListener('change',e=>{const i=e.target.dataset.c;if(i==null)return;checks[T().id][+i]=e.target.checked;showGuide();const el=$('svFeedback').querySelector(`[data-c="${i}"]`);el&&el.focus()});
+
+/* ---------------- student cards ---------------- */
+function renderCards(){
+ const t=T();
+ $('cards').innerHTML=t.students.map((s,i)=>{
+  const k=key(t,i),m=marks[k]||(marks[k]=[0,0,0]),done=revealed[k];
+  const groups=t.max.map((mx,l)=>mx?`<div class="grp" role="group" aria-label="${LV[l]} points"><span>${LV[l]}</span>${Array.from({length:mx},(_,j)=>`<button type="button" class="pt" data-l="${l}" data-j="${j}" aria-pressed="${m[l]>j}" aria-label="${LV[l]} point ${j+1}"${done?' disabled':''}></button>`).join('')}</div>`:'').join('');
+  return `<article class="card" data-i="${i}"><header><span>Student ${i+1}</span>${done?`<span class="official"><small>Official</small>${pstr(s.pts)}</span>`:`<span class="pts">max ${pstr(t.max)}</span>`}</header>
+  <div class="paper"><ul class="lines">${s.lines.map(l=>`<li>${fmt(l)||'&nbsp;'}</li>`).join('')}</ul></div>
+  <div class="marking"><div class="markrow"><div class="levels">${groups}</div>${done?'':`<button type="button" class="go" data-reveal="${i}">Reveal official mark</button>`}</div>
+  <div class="result"${done?'':' hidden'}>${done?resultHTML(t,s,m):''}</div></div></article>`;
+ }).join('');
+ renderBoard();updatePill();
+}
+function resultHTML(t,s,m){
+ const same=pstr(m)===pstr(s.pts);
+ const pick=s.pick,o=pick==null?null:t.opts[pick];
+ const bub=o==null?`<span class="minibub">–</span> no final answer to bubble: <b>0 points</b>`:
+  `<span class="minibub f">${'ABCDE'[pick]}</span> would bubble ${esc(o.t.length>26?'option '+'ABCDE'[pick]:o.t)}: <b>${o.ok?'1 point (full marks)':'0 points'}</b>`;
+ return `<span class="match ${same?'ok':'no'}">${same?'✓ You matched the official marker':`You gave ${pstr(m)}. Official: ${pstr(s.pts)}`}</span>
+  ${s.note?`<span><b>Official comment:</b> ${fmt(s.note)}</span>`:''}
+  <span class="bubbleline">On a bubble sheet: ${bub}</span>`;
+}
+$('cards').addEventListener('click',e=>{
+ const t=T(),card=e.target.closest('.card');if(!card)return;const i=+card.dataset.i,k=key(t,i);
+ const pt=e.target.closest('.pt');
+ if(pt&&!revealed[k]){const l=+pt.dataset.l,j=+pt.dataset.j,m=marks[k];m[l]=(m[l]===j+1)?j:j+1;
+  card.querySelectorAll(`.pt[data-l="${l}"]`).forEach((b,x)=>b.setAttribute('aria-pressed',m[l]>x));return}
+ if(e.target.closest('[data-reveal]')){revealed[k]=1;renderCards();const c=$('cards').querySelector(`.card[data-i="${i}"] .result`);c&&c.setAttribute('tabindex','-1');c&&c.focus({preventScroll:true})}
+});
+function renderBoard(){
+ const t=T(),all=t.students.every((_,i)=>revealed[key(t,i)]),b=$('board');
+ if(!all){b.hidden=true;return}
+ const mx=sum(t.max);let bubN=0,sweN=0,sweP=0;
+ const rows=t.students.map((s,i)=>{const o=s.pick==null?null:t.opts[s.pick],ok=!!(o&&o.ok);bubN+=ok;const p=sum(s.pts);sweN+=p>0;sweP+=p;
+  return `<div class="brow"><span>Student ${i+1}</span><span style="color:${ok?'var(--good)':'var(--red)'}">${ok?'✓ 1 / 1':'✗ 0 / 1'}</span><span style="display:flex;gap:10px;align-items:center"><span class="pbar" style="flex:1">${Array.from({length:mx},(_,x)=>`<i class="${x<p?'on':''}"></i>`).join('')}</span><span>${p}/${mx}</span></span></div>`}).join('');
+ b.innerHTML=`<h3>Scoreboard: same students, two answer sheets</h3><p class="small">How the bubble sheet and the Swedish marking guide score the work above.</p>
+ <div class="brow head"><span>Student</span><span>Bubble sheet</span><span>Swedish guide</span></div>${rows}
+ <div class="bsum"><div class="r"><b>${bubN} of ${t.students.length}</b>get credit on the bubble sheet</div><div class="b"><b>${sweN} of ${t.students.length}</b>earn points from the guide</div></div>`;
+ b.hidden=false;
+}
+function updatePill(){
+ const ks=Object.keys(revealed);if(!ks.length){$('pill').hidden=true;return}
+ let match=0;ks.forEach(k=>{const[id,i]=k.split(':');const t=[...TASKS.ms,...TASKS.hs].find(t=>t.id===id);if(pstr(marks[k])===pstr(t.students[+i].pts))match++});
+ $('pillText').textContent=`Your marking: matched the official score on ${match} of ${ks.length}`;$('pill').hidden=false;
+}
+
+/* ---------------- scores chart ---------------- */
 const G=[
- {name:'PISA 2025 math',sub:'15-year-olds, released Sept 2026',se:464,us:463,avg:463,avgL:'OECD 463'},
+ {name:'PISA 2025 math',sub:'15-year-olds · released September 2026',se:464,us:463,avg:463,avgL:'OECD 463'},
  {name:'PISA 2022 math',sub:'15-year-olds',se:482,us:465,avg:472,avgL:'OECD 472'},
- {name:'TIMSS 2023 math',sub:'Grade 8',se:517,us:488,avg:506,avgL:'EU/OECD 506'}
-];
+ {name:'TIMSS 2023 math',sub:'Grade 8',se:517,us:488,avg:506,avgL:'EU/OECD 506'}];
 const lo=400,hi=540,pct=v=>((v-lo)/(hi-lo)*100).toFixed(1);
 $('scoreChart').innerHTML=G.map(g=>`<div class="grp"><h3>${g.name}</h3><p class="small">${g.sub}</p>
- ${[['se','Sweden'],['us','United States']].map(([k,l])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${k}" style="width:${pct(g[k])}%" tabindex="0" data-t="${l}, ${g.name}: ${g[k]} (average ${g.avg})">${g[k]}</div><div class="avg" style="left:${pct(g.avg)}%">${k==='se'?`<em${pct(g.avg)>65?' class="l"':''}>${g.avgL}</em>`:''}</div></div></div>`).join('')}
- </div>`).join('')+`<p class="axis">Scale points, axis from 400 to 540</p>`;
-const tip=$('tip');
-const show=(el,x,y)=>{tip.textContent=el.dataset.t;tip.style.left=Math.min(x+12,innerWidth-270)+'px';tip.style.top=(y-40)+'px';tip.style.opacity=1};
-document.querySelectorAll('.fill').forEach(el=>{
- el.addEventListener('mousemove',e=>show(el,e.clientX,e.clientY));
- el.addEventListener('mouseleave',()=>tip.style.opacity=0);
- el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();show(el,r.right-120,r.top)});
- el.addEventListener('blur',()=>tip.style.opacity=0);
+ ${[['se','Sweden'],['us','United States']].map(([k,l])=>`<div class="srow"><span>${l}</span><div class="track"><div class="fill ${k}" style="width:${pct(g[k])}%" role="img" aria-label="${l}, ${g.name}: ${g[k]}, average ${g.avg}">${g[k]}</div><div class="avg" style="left:${pct(g.avg)}%">${k==='se'?`<em${pct(g.avg)>65?' class="l"':''}>${g.avgL}</em>`:''}</div></div></div>`).join('')}</div>`).join('')+`<p class="axis">Scale points, axis from 400 to 540</p>`;
+
+/* ---------------- reveal-on-scroll ---------------- */
+document.querySelectorAll('.stack').forEach(s=>s.parentElement.classList.add('pre'));
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.25}):null;
+document.querySelectorAll('.pre').forEach(el=>io?io.observe(el):el.classList.remove('pre'));
+$('exhibit').classList.add('anim');
+
+/* ---------------- copy questions ---------------- */
+$('copyQ').addEventListener('click',async()=>{
+ const txt='Show Your Work: questions for the department\n'+[...document.querySelectorAll('#questions li')].map((l,i)=>`${i+1}. ${l.textContent}`).join('\n')+'\n\n'+location.origin+location.pathname;
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied to clipboard.'}catch(e){$('copied').textContent='Select the list and copy it manually.'}
 });
+
+/* ---------------- init ---------------- */
+let start='ms';
+try{start=new URL(location).searchParams.get('level')||localStorage.getItem('syw-level')||'ms'}catch(e){}
+if(!TASKS[start])start='ms';
+setLevel(start,false);
+document.fonts&&document.fonts.ready.then(placeThumb);
 }
 </script>
 </body>
