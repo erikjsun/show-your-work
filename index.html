@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Your Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a fair, teacher-to-teacher briefing; calm, exact, a little warm.
+   IDEA: two answer sheets on one desk: the US bubble form and Swedish squared exam paper.
+   PICTURE: one real year-9 national-test task you can answer both ways, live.
+   COLOUR and TYPE: white desk, graphite ink, bubble-form red for selected response, squared-paper blue for written work. Literata + Atkinson Hyperlegible; Kalam only for handwriting.
+   LAYOUT: modest title, the two sheets side by side (stacked on phones), then anatomy, data, trade-offs, sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1d2125,#e8eaee);--muted:light-dark(#56606c,#a6aeb9);
+--rule:light-dark(#e2e5ea,#2b3038);--paper:light-dark(#f7f9fd,#1a1f27);--grid:light-dark(#cfdcf3,#2a3a57);
+--blue:light-dark(#2a64c4,#6f9cf0);--red:light-dark(#c8423a,#ee6e63);--redtint:light-dark(#f7dcd9,#4a2623);
+--form:light-dark(#fff8f7,#1e1716);--onfill:light-dark(#ffffff,#14171c);--good:light-dark(#1f7a4d,#5cc68f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Literata",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ui,button,.tag,label,th,.small,nav{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Literata",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;max-width:28ch}
+h3{font-size:20px;font-weight:600}
+p{max-width:68ch;margin:0 0 1em}
+.lede{font-size:19px;color:var(--muted);max-width:62ch}
+.small{font-size:14px;color:var(--muted)}
+a{color:var(--blue)}
+nav.scroll{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;margin-top:18px}
+nav a{text-decoration:none;border-bottom:1px solid var(--rule)}
+html{scroll-padding-top:72px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.alt{background:var(--paper);border-block:1px solid var(--rule)}
+/* problem picker */
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.picker button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.task{font-size:19px;max-width:70ch;margin:0 0 6px}
+.src{font-size:14px;color:var(--muted);margin-bottom:18px}
+.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}}
+.sheet{border-radius:6px;padding:20px;box-shadow:0 1px 0 var(--rule),0 10px 28px -18px rgba(0,0,0,.45);border:1px solid var(--rule)}
+.sheet h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.sheet h3 span{font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+.form{background:var(--form);border-color:var(--redtint)}
+.form .strip{height:10px;margin:-20px -20px 16px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 22px);opacity:.55}
+.bubbles{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;align-items:center;gap:14px;min-height:48px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;color:var(--ink);font-size:17px;cursor:pointer}
+.opt:hover{border-color:var(--redtint)}
+.dot{flex:none;width:30px;height:22px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--red);transition:background .2s}
+.opt.on .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.squared{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-color:var(--grid)}
+textarea{width:100%;min-height:176px;resize:vertical;border:1px dashed var(--blue);border-radius:6px;background:transparent;color:var(--ink);font:400 20px/22px "Kalam",cursive;padding:0 8px;margin:10px 0}
+.hand{font:400 20px/22px "Kalam",cursive;white-space:pre-wrap;margin:8px 0 12px;padding:0 8px;color:var(--ink)}
+.go{min-height:44px;padding:8px 18px;border-radius:6px;border:0;background:var(--blue);color:var(--onfill);font-size:15px;font-weight:700;cursor:pointer}
+.form .go{background:var(--red)}
+.feedback{margin-top:14px;font-size:16px}
+.feedback[hidden]{display:none}
+.verdict{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700}
+.pts{display:grid;gap:8px;margin:10px 0;padding:0;list-style:none;font-size:16px}
+.pts li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px}
+.pts b{font-family:"Atkinson Hyperlegible",sans-serif;color:var(--blue)}
+.zero{border-left:4px solid var(--red);padding:6px 12px;background:var(--bg);font-size:16px}
+.note{font-size:14px;color:var(--muted);margin-top:16px;max-width:none}
+/* anatomy */
+.tests{display:grid;gap:26px;margin-top:20px}
+.test{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--rule);padding-top:18px}
+@media(max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
+.test h3{margin:0}.test .small{margin:4px 0 0}
+.bar{display:flex;height:34px;gap:2px;border-radius:4px;overflow:hidden;margin:4px 0 8px}
+.seg{display:flex;align-items:center;padding:0 10px;color:var(--onfill);font:700 14px "Atkinson Hyperlegible",sans-serif;white-space:nowrap;overflow:hidden}
+.s-mc{background:var(--red)}.s-typed{background:var(--red);opacity:.65}.s-work{background:var(--blue)}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font:14px "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:4px 0 8px}
+@media(max-width:600px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part{background:var(--blue);color:var(--onfill);padding:8px 10px;font:14px/1.35 "Atkinson Hyperlegible",sans-serif}
+.part b{display:block;font-size:15px}
+.part.short{background:var(--red);opacity:.85}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td:first-child{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700}
+/* scores */
+.scores{display:grid;gap:28px;margin-top:22px}
+.grp h3{margin-bottom:2px}.grp .small{margin-bottom:26px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px;margin:8px 0}
+.row span{font:15px "Atkinson Hyperlegible",sans-serif}
+.track{position:relative;height:28px}
+.fill{height:100%;border-radius:0 4px 4px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:var(--onfill);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:default}
+.fill{position:relative;z-index:1}
+.fill.se{background:var(--blue)}.fill.us{background:var(--red)}
+.avg{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.avg em{position:absolute;top:-20px;left:4px;font:normal 12px "Atkinson Hyperlegible",sans-serif;color:var(--muted);white-space:nowrap}
+.avg em.l{left:auto;right:4px}
+.axis{font:13px "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-left:calc(7.5em + 12px)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:14px "Atkinson Hyperlegible",sans-serif;padding:6px 10px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:5;max-width:260px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul{padding-left:1.1em;margin:0}.cols li{margin-bottom:.6em}
+.case h3{padding-bottom:6px;border-bottom:3px solid var(--blue)}
+.case.mc h3{border-color:var(--red)}
+ol.q li{margin-bottom:.7em;max-width:68ch}
+.sources li{margin-bottom:.5em;font-size:15px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font:700 13px "Atkinson Hyperlegible",sans-serif}.stack td:empty{display:none}.row{grid-template-columns:5.5em minmax(0,1fr)}.axis{margin-left:calc(5.5em + 12px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Pick an answer, or show your work?</h1>
+<p class="lede">How Illinois and Sweden test math around ages 14–16, using real tasks from Sweden's released 2019 year-9 national test. Answer one both ways and see what each format can, and can't, tell a teacher.</p>
+<nav class="scroll ui" aria-label="Sections"><a href="#try">Try a task</a><a href="#formats">What's on each test</a><a href="#compare">Side by side</a><a href="#scores">International scores</a><a href="#tradeoffs">Trade-offs</a><a href="#discuss">For discussion</a><a href="#sources">Sources</a></nav>
+</div>
+</header>
+
+<section class="band alt" id="try">
+<div class="wrap">
+<h2>One task, two answer sheets</h2>
+<div class="picker ui" role="group" aria-label="Choose a task" id="picker"></div>
+<p class="task" id="taskText"></p>
+<p class="src" id="taskSrc"></p>
+<div class="desk">
+  <div class="sheet form">
+    <div class="strip" aria-hidden="true"></div>
+    <h3>Illinois-style <span>Choose one answer</span></h3>
+    <div class="bubbles" id="bubbles"></div>
+    <div class="feedback" id="mcFeedback" hidden aria-live="polite"></div>
+  </div>
+  <div class="sheet squared">
+    <h3>Sweden-style <span>Full solution required</span></h3>
+    <label for="work" class="small">Write your solution. A correct answer with no work earns 0 points on this part of the test.</label>
+    <textarea id="work" placeholder="Let the adult price be x…"></textarea>
+    <button class="go" id="reveal" type="button">Show the scoring guide</button>
+    <div class="feedback" id="svFeedback" hidden aria-live="polite"></div>
+  </div>
+</div>
+<p class="note">The tasks and their point values (E/C/A) are from the 2019 Delprov D, paraphrased. The multiple-choice versions, including the wrong options, were written for this page so both formats test the same math. The point-by-point notes are a simplified guide in the national test's style, not the official marking guide (linked under Sources).</p>
+</div>
+</section>
+
+<section class="band" id="formats">
+<div class="wrap">
+<h2>What's actually on each test</h2>
+<p>Illinois isn't all multiple choice. Its grade 3–8 test gives about 42% of points to reasoning and modeling tasks, and ISBE says a correct answer without work won't earn the top score on those. The high school picture is different: since spring 2025 Illinois juniors take the ACT, and its math section is entirely multiple choice.</p>
+<div class="tests">
+  <div class="test">
+    <div><h3>ACT Math</h3><p class="small">Illinois grade 11 state test since spring 2025. 45 questions, 50 minutes.</p></div>
+    <div><div class="bar" role="img" aria-label="100% four-option multiple choice"><div class="seg s-mc" style="flex:100">100% multiple choice, 4 options</div></div><p class="small">Answer choices cut from five to four in the enhanced ACT.</p></div>
+  </div>
+  <div class="test">
+    <div><h3>SAT Math</h3><p class="small">Illinois grade 11 state test 2017–2024. 44 questions in the digital version.</p></div>
+    <div><div class="bar" role="img" aria-label="About 75% multiple choice, 25% typed numeric answer"><div class="seg s-mc" style="flex:75">≈75% multiple choice</div><div class="seg s-typed" style="flex:25">≈25% typed</div></div><p class="small">"Typed" means the student enters a number; no working is scored.</p></div>
+  </div>
+  <div class="test">
+    <div><h3>IAR Math, grades 4–8</h3><p class="small">Illinois Assessment of Readiness. 31 items, 52 points, three 60-minute sections.</p></div>
+    <div><div class="bar" role="img" aria-label="58% of points from short items, 42% from reasoning and modeling tasks"><div class="seg s-mc" style="flex:30">58% short items</div><div class="seg s-work" style="flex:22">42% reasoning + modeling</div></div><p class="small">Short items (Type I, 1–2 pts) mix multiple choice, multi-select, fill-in and drag-and-drop. Reasoning (Type II, 3–4 pts) and modeling (Type III, 3–6 pts) tasks can need written explanations; constructed responses are scored by people.</p></div>
+  </div>
+  <div class="test">
+    <div><h3>Sweden, year 9 national test</h3><p class="small">Mandatory, age 15–16. Four parts, still on paper. 89 points in 2025.</p></div>
+    <div><div class="parts">
+      <div class="part"><b>A · oral</b>Groups of 3–4 discuss and explain, about 30 min</div>
+      <div class="part short"><b>B · short answer</b>Answers only, no calculator or formula sheet</div>
+      <div class="part"><b>C · investigation</b>One longer problem-solving task, calculator allowed</div>
+      <div class="part"><b>D · full solutions</b>100 min, nearly every task must show its working</div>
+    </div><p class="small">No multiple-choice tasks are described in the 2025 results report. Selection does appear, but rarely, and the 2019 test, for example, asked students to choose the matching diagram and justify why.</p></div>
+  </div>
+</div>
+<div class="key"><span><i style="background:var(--red)"></i>Selected or typed answer, only the answer scored</span><span><i style="background:var(--blue)"></i>Reasoning, explanation or working scored</span></div>
+</div>
+</section>
+
+<section class="band alt" id="compare">
+<div class="wrap">
+<h2>How the two systems grade</h2>
+<table class="stack">
+<thead><tr><th>Feature</th><th>Sweden, year 9</th><th>Illinois (IAR grades 3–8, ACT grade 11)</th></tr></thead>
+<tbody>
+<tr><td>Points per task</td><td>Each task carries E, C and A points, e.g. (1/1/1). Points at C and A level count toward the higher grades.</td><td>Points roll up to a scale score (650–850); Type II and III tasks are worth 3–6 points each.</td></tr>
+<tr><td>Partial credit</td><td>Yes, built in. Scoring is positive: students earn points for what they show.</td><td>On IAR constructed responses, yes. None on ACT multiple choice.</td></tr>
+<tr><td>What's assessed</td><td>Five abilities: problem solving, concepts, procedures, reasoning, communication.</td><td>IAR: concepts and procedures, reasoning, modeling.</td></tr>
+<tr><td>Who scores it</td><td>The students' own teachers, using the official marking guide, ideally co-marking with colleagues.</td><td>Machine scoring, plus trained human scorers for constructed responses.</td></tr>
+<tr><td>Spoken math</td><td>Yes, a graded oral group part.</td><td>No.</td></tr>
+<tr><td>Grade bands</td><td>F, E, D, C, B, A. In 2025: E needed 22/89, A needed 74/89.</td><td>IAR performance levels; ISBE reset the cut scores from 2025–26.</td></tr>
+<tr><td>Released items</td><td>Most parts are secret for about 6 years, then the whole test and marking guide are published.</td><td>Practice items and sample questions published; operational forms stay secure.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band" id="scores">
+<div class="wrap">
+<h2>The scores don't settle the argument</h2>
+<p>On PISA 2025, Sweden and the US landed on the OECD average in math. On TIMSS 2023 (grade 8), Sweden was clearly ahead. Same countries, same years, opposite stories, which is a good reason not to credit or blame test formats for either result.</p>
+<div class="scores" id="scoreChart"></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Sweden</span><span><i style="background:var(--red)"></i>United States</span><span><i style="background:var(--ink);width:3px"></i>Average (OECD for PISA; EU/OECD participants for TIMSS)</span></div>
+<p class="note">Bars start at 400 so the gaps are visible. PISA tests 15-year-olds; TIMSS tests grade 8. PISA 2025 flagged sampling problems for both countries: Sweden's exclusions (7.4%) exceeded the tolerance, and the US missed targets on exclusions, response rates and school participation. The OECD judged Sweden's data fit for reporting.</p>
+</div>
+</section>
+
+<section class="band alt" id="tradeoffs">
+<div class="wrap">
+<h2>The honest trade-offs</h2>
+<div class="cols">
+  <div class="case"><h3>The case for showing work</h3><ul>
+    <li>A teacher sees how a student thinks, not just whether they landed on the key. Partial credit rewards a correct method with a slip.</li>
+    <li>Back-solving and elimination don't work. On the water park task, plugging in 250 checks the answer with no algebra at all.</li>
+    <li>Points can be tied to specific abilities like reasoning and communication, which is how Sweden builds its E/C/A levels.</li>
+    <li>What gets tested shapes what gets taught. A test that rewards written reasoning pushes classrooms toward it.</li>
+  </ul></div>
+  <div class="case mc"><h3>The case for selected response</h3><ul>
+    <li>It's reliable. Sweden's Schools Inspectorate re-marked national tests and found that in 2019, original markers were more generous in 35% of cases and stricter in 21% (on the parts most at risk of disagreement). Differences were much smaller on short-answer parts.</li>
+    <li>Well-written multiple-choice items can measure much of the same ability. A 2003 meta-analysis of 67 studies found near-perfect correlations when MC and open items share the same stem.</li>
+    <li>It's cheap, fast and covers more topics per hour of testing.</li>
+    <li>Sweden has its own problems: PISA math fell to a record low of 464 in 2025, and about a third of 15-year-olds are below the baseline level.</li>
+  </ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="discuss">
+<div class="wrap">
+<h2>Questions for the department</h2>
+<ol class="q">
+<li>When a student picks the right bubble, what do we actually know about their understanding? What would we know from their working?</li>
+<li>If our state test rewards speed and elimination, how much of our classroom time drifts toward test-taking strategy?</li>
+<li>Could our own unit tests use a Swedish-style split: a short no-calculator section, then fewer, longer problems scored for method and reasoning?</li>
+<li>Sweden's open format costs teacher time and consistency. What would we need (shared rubrics, co-marking, moderation) to make it fair here?</li>
+<li>The IAR already includes reasoning and modeling tasks. Are our students practicing written explanations as much as those points would suggest?</li>
+</ol>
+</div>
+</section>
+
+<footer class="band alt" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul class="sources">
+<li>PRIM-gruppen, Stockholm University: <a href="https://www.su.se/enheter/prim-gruppen/nationella-prov/arskurs-9">year 9 national tests, released tests in Swedish and English (1998–2019)</a></li>
+<li><a href="https://www.su.se/polopoly_fs/1.831864.1751359236!/menu/standard/file/%C3%85k%209%202019%20Ma%20Delprov%20D.pdf">2019 year 9 math test, Delprov D (PDF)</a>, source of the three tasks above</li>
+<li><a href="https://su.se/polopoly_fs/1.747355.1719817290!/menu/standard/file/%C3%84p%209%202018%20Ma%20L%C3%A4rarinformation%202.pdf">2018 teacher information: test parts, E/C/A scoring, five abilities (PDF)</a></li>
+<li><a href="https://www.su.se/download/18.4c16cae119a7ba4c29d44c83/1764577581007/Rapport_MaNP9%202025.pdf">PRIM-gruppen results report, year 9 math 2025 (PDF)</a></li>
+<li><a href="https://www.regeringen.se/regeringsuppdrag/2026/02/andring-av-uppdraget-till-statens-skolverk-att-digitalisera-de-nationella-proven-m.m">Swedish government, Feb 2026: national tests stay on paper for now</a></li>
+<li><a href="https://www.skolinspektionen.se/globalassets/02-beslut-rapporter-stat/granskningsrapporter/regeringsrapporter/redovisning-av-regeringsuppdrag/2021/slutrapport_omg.11_slutgiltig.pdf">Skolinspektionen: re-marking of national tests 2019 (PDF)</a></li>
+<li><a href="https://www.isbe.net/Documents/IAR-Tech-Report-2024-2025.pdf">ISBE / Pearson: IAR Technical Report 2024–2025 (item types, points)</a></li>
+<li><a href="https://www.isbe.net/Documents/ISBE-Math-Test-Scoring-Expectations.pdf">ISBE: math scoring expectations</a> · <a href="https://il.mypearsonsupport.com/practice-items/">IAR practice items</a></li>
+<li><a href="https://www.isbe.net/Documents/ACT-FAQ.pdf">ISBE: ACT FAQ (switch from SAT, spring 2025)</a> · <a href="https://www.act.org/content/act/en/products-and-services/the-act/test-changes/enhancements.html">ACT: enhanced test changes</a></li>
+<li><a href="https://satsuite.collegeboard.org/digital/whats-on-the-test/math/student-produced">College Board: SAT student-produced responses (≈75/25 split)</a></li>
+<li><a href="https://via.tt.se/pressmeddelande/4531809/pisa-2025-fortsatt-nedgang-for-15-aringar-i-sverige-och-andra-lander">Skolverket: Sweden's PISA 2025 results</a> · <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/sweden_a502fd30-en.html">OECD country note, Sweden</a> · <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/united-states_0c8cbc7c-en.html">OECD country note, US</a></li>
+<li><a href="https://thirdspacelearning.com/us/blog/pisa-results/">US PISA 2025 math 463, OECD average 463 (via NCES)</a></li>
+<li><a href="https://timss2023.org/wp-content/uploads/2024/11/1-2-1_ach-g8m-dist.pdf">TIMSS 2023 grade 8 results (US 488)</a> · <a href="https://www.svt.se/nyheter/inrikes/svenska-elevers-kunskaper-i-matte-presenteras">SVT/Skolverket: Sweden 517, EU/OECD average 506</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5965532">Summary of Rodriguez (2003) meta-analysis on MC vs open-ended items</a></li>
+</ul>
+<p class="small">Compiled November 2026. PISA 2022 figures (Sweden 482, US 465, OECD 472) come from the OECD's 2022 release, and Sweden's 2025 drop of 18 points matches Skolverket's report.</p>
+</div>
+</footer>
+
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const T=[
+ {id:'park',label:'Water park tickets',pts:'(1/1/1)',
+  text:'A family of two adults and three teenagers pays 1,025 kr for water park tickets. Teenagers get 30% off the adult price. What does one adult ticket cost?',
+  opts:[['205 kr','Splits 1,025 by 5 people and ignores the discount.'],['250 kr',''],['293 kr','Treats the discount as 50% instead of 30%.'],['353 kr','Charges teens 30% of the price instead of 70%.']],right:1,
+  shortcut:'Shortcut: try each option. 2 × 250 + 3 × 175 = 1,025. Found with no equation, and the sheet can’t tell the difference.',
+  hand:'Adult = x kr   Teen = 0.7x kr\n2x + 3 · 0.7x = 1025\n2x + 2.1x = 1025\n4.1x = 1025\nx = 250\nCheck: 500 + 3 · 175 = 1025 ✓\nAnswer: 250 kr',
+  guide:[['E','A valid start, e.g. writing the teen price as 70% of the adult price, or testing a price against 1,025 kr.'],['C','Reaches 250 kr with a correct method: an equation, or systematic trial and check.'],['A','A general method (an equation) that is complete, clear and easy for someone else to follow.']]},
+ {id:'bottles',label:'Water bottles',pts:'(0/2/2)',
+  text:'A shop sells large water bottles for 15 kr and small ones for 9 kr. One day it sold 93 bottles for 1,065 kr in total. How many large bottles did it sell?',
+  opts:[['38',''],['55','The number of small bottles.'],['71','1,065 ÷ 15, ignoring the small bottles.'],['47','Roughly half of 93.']],right:0,
+  shortcut:'Shortcut: try each option. 38 × 15 + 55 × 9 = 570 + 495 = 1,065. Done in under a minute.',
+  hand:'Large = s   Small = 93 − s\n15s + 9(93 − s) = 1065\n15s + 837 − 9s = 1065\n6s = 228\ns = 38\nCheck: 570 + 495 = 1065 ✓\nAnswer: 38 large bottles',
+  guide:[['C','A method that uses both facts (93 bottles and 1,065 kr), e.g. trial and improvement with both totals checked.'],['C','The correct answer, 38, reached with that method.'],['A','Sets up and solves an equation, or gives equally general reasoning.'],['A','A well-structured solution with clear notation that someone else can follow.']]},
+ {id:'prob',label:'Win twice',pts:'(0/0/2)',
+  text:'In a game, every play has the same chance of winning. The probability of winning twice in a row is 0.04. What is the probability of winning the first play and losing the second?',
+  opts:[['0.16',''],['0.96','1 − 0.04, the chance of not winning twice.'],['0.2','The chance of one win, not the asked-for outcome.'],['0.032','0.04 × 0.8, mixing up which probability to multiply.']],right:0,
+  shortcut:'Harder to back-solve, but 0.96 and 0.2 are classic traps. A student who eliminates them can guess with 50/50 odds and still score.',
+  hand:'P(win) = p\np · p = 0.04  →  p = 0.2\nP(lose) = 1 − 0.2 = 0.8\nP(win, then lose) = 0.2 · 0.8\n= 0.16\nAnswer: 0.16',
+  guide:[['A','Works out that one win has probability 0.2 and explains why (p · p = 0.04).'],['A','Reaches 0.16 with a justified calculation. This task only gives A-level points.']]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0,drafts={};
+function renderPicker(){$('picker').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(t.label)}</button>`).join('')}
+function load(i){
+ drafts[T[cur].id]=$('work').value;cur=i;const t=T[i];renderPicker();
+ $('taskText').textContent=t.text;
+ $('taskSrc').textContent='Sweden, year 9 national test 2019, Delprov D. Points: '+t.pts+' (E/C/A).';
+ $('bubbles').innerHTML=t.opts.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><span class="dot">${'ABCD'[k]}</span>${esc(o[0])}</button>`).join('');
+ $('mcFeedback').hidden=true;$('svFeedback').hidden=true;$('work').value=drafts[t.id]||'';
+ $('reveal').textContent='Show the scoring guide';
+}
+$('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
+$('bubbles').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;const t=T[cur],k=+b.dataset.k;
+ document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===b));
+ const ok=k===t.right,f=$('mcFeedback');
+ f.innerHTML=(ok?`<p class="verdict" style="color:var(--good)">Correct: 1 point.</p>`:`<p class="verdict" style="color:var(--red)">Not quite: 0 points.</p><p>${esc(t.opts[k][1])}</p>`)+`<p>${esc(t.shortcut)}</p><p class="small">Either way, the score sheet records one letter. It can't show whether a student guessed, back-solved or understood.</p>`;
+ f.hidden=false;
+});
+$('reveal').addEventListener('click',()=>{
+ const t=T[cur],f=$('svFeedback'),w=$('work').value.trim();
+ const mine=w?`<p class="small">Compare your working with the guide. Points are awarded for what is shown, so a correct method with a slip can still earn E and C points.</p>`:'';
+ f.innerHTML=`<p class="small">A full solution might look like this:</p><div class="hand">${esc(t.hand)}</div><ul class="pts">${t.guide.map(g=>`<li><b>${g[0]}</b><span>${esc(g[1])}</span></li>`).join('')}</ul><p class="zero">The answer alone, with no working: <b>0 points.</b></p>${mine}`;
+ f.hidden=false;$('reveal').textContent='Update after editing';
+});
+load(0);
+
+const G=[
+ {name:'PISA 2025 math',sub:'15-year-olds, released Sept 2026',se:464,us:463,avg:463,avgL:'OECD 463'},
+ {name:'PISA 2022 math',sub:'15-year-olds',se:482,us:465,avg:472,avgL:'OECD 472'},
+ {name:'TIMSS 2023 math',sub:'Grade 8',se:517,us:488,avg:506,avgL:'EU/OECD 506'}
+];
+const lo=400,hi=540,pct=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+$('scoreChart').innerHTML=G.map(g=>`<div class="grp"><h3>${g.name}</h3><p class="small">${g.sub}</p>
+ ${[['se','Sweden'],['us','United States']].map(([k,l])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${k}" style="width:${pct(g[k])}%" tabindex="0" data-t="${l}, ${g.name}: ${g[k]} (average ${g.avg})">${g[k]}</div><div class="avg" style="left:${pct(g.avg)}%">${k==='se'?`<em${pct(g.avg)>65?' class="l"':''}>${g.avgL}</em>`:''}</div></div></div>`).join('')}
+ </div>`).join('')+`<p class="axis">Scale points, axis from 400 to 540</p>`;
+const tip=$('tip');
+const show=(el,x,y)=>{tip.textContent=el.dataset.t;tip.style.left=Math.min(x+12,innerWidth-270)+'px';tip.style.top=(y-40)+'px';tip.style.opacity=1};
+document.querySelectorAll('.fill').forEach(el=>{
+ el.addEventListener('mousemove',e=>show(el,e.clientX,e.clientY));
+ el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+ el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();show(el,r.right-120,r.top)});
+ el.addEventListener('blur',()=>tip.style.opacity=0);
+});
+}
+</script>
+</body>
+</html>
