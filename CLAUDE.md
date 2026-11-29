@@ -32,15 +32,17 @@ Sections are headed like parts of a test booklet ("Part 1 … Time … Aids").
 - Part 2, Mark the work (desk band): task picker; for twins a switch between "Swedish students · Swedish guide" and "American students · NAEP rubric" (real scans). Bubble version + "On the real test" facts; rubric beside a swipeable card carousel; tally.
 - Part 3, What each system pays for: matrix of kinds of answer × bubble / NAEP / Sweden. **Every cell cites an official rubric line or an officially scored response.** Two findings + an aside. This is the heart of the page.
 - Part 4, From points to grades: interactive grade machine using the real limits (2019 year 9; 1c 2017), real 2019 grade distribution.
-- Part 5, The two tests side by side (IAR or ACT vs the Swedish test) + Sweden's 2026 near-switch to digital.
-- Part 6, Trade-offs by criterion (validity, reliability, cost, coverage, washback), each with citations; PISA/TIMSS dot plot; reference list.
+- Part 2 also has: a banner + "read the whole booklet" links that open a side panel (`<dialog class="peek">`) with every page of the official English Part D (`tests/*.webp`, PDFs in `tests/`, © Skolverket, re-hosted because the English versions are only in ZIPs); "Check it yourself" links to the Swedish PDF page and marking-guide pages for every task (NAEP: Questions Tool + question ID); a squared-paper panel with real E-, C- and A-level answers per task (`tiers` in the data; gaps say so or use our labelled worked solution).
+- Part 5, The two tests side by side (IAR or ACT vs the Swedish test) + "Why Sweden nearly moved toward bubbles, and why it stopped" (plan + timeline, government sources, SOU 2025:18).
+- Part 6, Trade-offs by criterion (validity, reliability, cost, coverage, washback), each with citations; PISA/TIMSS dot plot; "Where the gap is" (TIMSS benchmark bands, US/Sweden/Finland); Finland spotlight; reference list.
+- Layout rule: US / bubble on the left, Sweden / written work on the right, everywhere.
 - Part 7, Use it with your department: 30-minute agenda, printable handout (current task; twin appendix), five questions, an E/C/A tier summary (ours, labelled as such).
 - Sources and method.
 
 ## Where the task material comes from (all downloaded and read, Nov 2026)
 
 PRIM-gruppen (Stockholm University) moved its files in 2025–26; old `polopoly_fs` links are dead. Current pages:
-- Year 9: https://www.su.se/enheter/prim-gruppen/nationella-prov/arskurs-9 — 2019 English ZIP, 2019 Part D (Swedish), **2019 Bedömningsanvisningar 2** (criteria pp. 10–11; scored student solutions pp. 31–39; 2019: 90 points, E≥21 … A≥75).
+- Year 9: https://www.su.se/enheter/prim-gruppen/nationella-prov/arskurs-9 — 2019 English ZIP, 2019 Part D (Swedish), **2019 Bedömningsanvisningar 2** (criteria pp. 11–12; scored student solutions pp. 31–39; 2019: 90 points, E≥21 … A≥75).
 - Math 1 (upper secondary): https://www.su.se/enheter/prim-gruppen/nationella-prov/niva-1-kurs-1 — "Ma 1c VT 2017 (Hela materialet inklusive engelsk version).zip" has the English test and Bedömningsanvisningar 2 (criteria pp. 13–14; student solutions pp. 28–31). 1c 2017: parts A oral (~25–30 min/group), B 60 min no digital tools, C 60 min one large task, D 120 min; 87 points, E≥19, A≥66.
 - Task wording on the page is **verbatim from the official English translations**. Criteria, comments and student work are **our translations** of the Swedish guides; handwriting retyped, decimal commas → points, mistakes kept (one student's "23.9" is marked [sic]).
 - **Multiple-choice options**: options marked "real student answer" are answers students actually gave in the guide (e.g. all four wrong options on 30b). Others are ours and labelled "Distractor we wrote". Keep this labelling.
@@ -65,6 +67,10 @@ PRIM-gruppen (Stockholm University) moved its files in 2025–26; old `polopoly_
 - IAR grade 8 (Tech Report 2024–25): 31 items, 52 points. Type I 25 items = 30 pts; Type II 3 items = 10 pts; Type III 3 items = 12 pts. Blueprint: reasoning 19%, modeling 23%. Three 60-min sections, section 1 non-calculator. Human + automated scoring of constructed responses. ISBE: "The correct answer, with no work shown or explanation provided, will not receive the top score point."
 - ACT: Illinois' grade 11 state test from 2024–25 (ISBE HS Assessment page). Enhanced ACT math: 45 questions, 50 min, 4 options (down from 5); ACT says the enhanced version reached state/district testing in spring 2026.
 - SAT (Illinois 2017–2024): ≈25% student-produced responses.
+
+**Spread (verified)**: TIMSS 2023 grade 8 benchmarks (Advanced/High/Intermediate/Low): Sweden 9/36/69/91, US 8/26/55/82, Finland 7/29/64/90, int'l median 7/28/55/81; SD Sweden 82, US 94, Finland 82 (Exhibits 1.2.1, 1.2.4). PISA 2025: US 65% at Level 2+, 8% top performers (OECD 8%) per the OECD US country note PDF; Sweden 34% below Level 2 (Skolverket press release). Sweden's PISA top-performer share NOT verified (OECD pages block scripts). Finland PISA 2025 math 469 (Finnish ministry/JYU release: Sweden "at the same level"; gaps widened). Finland: sample-based national evaluations (5–10% of age group) in basic education, matriculation exam marked by teacher then the Board (Eurydice).
+
+**Digitisation story (verified)**: assignment change U2026/00283 (20 Feb 2026: paper "until further notice"; earlier assignment to make as much as possible machine-scored, from 2017); press releases 4 Apr 2025 (platform flaws, 82 MSEK) and 28 Nov 2025 (postponement); SVT 7 Nov 2025 (practice test failures, close to 700 MSEK, not 800); SOU 2025:18 ("the only possible common yardstick … marked centrally").
 
 **International**: PISA 2025 math Sweden 464, US 463, OECD 463; PISA 2022 Sweden 482, US 465, OECD 472; TIMSS 2023 grade 8 Sweden 517, US 488, EU/OECD 506. About 34% (SE) / 35% (US) below Level 2.
 
